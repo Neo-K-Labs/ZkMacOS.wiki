@@ -58,3 +58,9 @@ Adjust the path if your app is installed elsewhere. For engine-version mismatche
 Review attachments for passwords, authentication tickets, account details and other personal data. Do not upload the whole Application Support directory. Do not attach private signing keys or a private replay without permission to share it. If redacting a detail would remove information needed to reproduce the problem, say so and arrange a private handoff with the maintainer.
 
 A connection or a short test is not evidence of full multiplayer synchronization or long-session stability. Describe what actually happened, and include the point at which behavior diverged.
+
+## Optional Sentry reports
+
+The lobby's [reporting settings](Configuration-Game-and-Interface#crash-and-error-reporting) control automatic crash/error reports and the telemetry master switch. Both automatic options are off by default. A qualifying crash still asks for consent unless **Disable All Telemetry** was enabled before restarting.
+
+Sentry reports complement an issue with reproduction steps; they do not capture every bug or prove its cause. You can always report a problem here without enabling telemetry.
