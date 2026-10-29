@@ -23,8 +23,8 @@ No version, build number, release title, or key input is needed. The script:
 3. Builds and audits the app, then runs the settings, updater and release checks.
 4. Creates the styled DMG without Finder automation prompts, signs the DMG and
    appcast, and mounts the image read-only to audit the actual packaged app.
-5. Uploads the DMG, checksum, signed appcast, source locks, dependency inventory,
-   client metadata and audit/build reports to an **unpublished draft**. The
+5. Uploads only the DMG, SHA-256 checksum and signed `appcast.xml` to an
+   **unpublished draft**. Diagnostic/source metadata stays local. The
    release title is only the version number, such as `202610.29.0`.
 6. Opens that draft's edit page in your browser. Edit the description and click
    **Publish release** when ready; publish as a stable release marked **Latest**
@@ -77,7 +77,7 @@ Preflight checks GitHub CLI authentication, clean/pushed `main`, clean pinned fo
 
 Build and release logs are under `build/logs/`, including `release.log` and `release-result.json`. A failed step stops later steps. Local artifacts remain for inspection; do not publish a partial draft. If GitHub creation/upload failed after creating a draft, inspect it before retrying; the next automatic version allocation includes drafts and will not reuse that draft’s version.
 
-`--prepare-only` runs the full local build/check/package/sign/mounted-DMG audit without uploading. Normal runs upload the DMG, checksum, signed appcast, `sources.lock.json`, `assets.lock.json`, `native-dependencies.json`, `client-build.json`, `app-audit.json`, and `release-build.json`. The latter records the source commit, version and build number. Never modify a signed DMG/feed afterward without regenerating signatures.
+`--prepare-only` runs the full local build/check/package/sign/mounted-DMG audit without uploading. Normal runs upload only `Zero-K-macOS-arm64.dmg`, `Zero-K-macOS-arm64.dmg.sha256`, and the signed `appcast.xml`. Sparkle uses the DMG and appcast; the checksum supports manual verification and Homebrew publication. The JSON source/dependency/audit reports remain local in `dist/` and the build logs. `release-build.json` records the source commit, version and build number. Never modify a signed DMG/feed afterward without regenerating signatures.
 
 ## Signing configuration
 
