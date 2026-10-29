@@ -61,6 +61,6 @@ A connection or a short test is not evidence of full multiplayer synchronization
 
 ## Optional Sentry reports
 
-The lobby's [reporting settings](Configuration-Game-and-Interface#crash-and-error-reporting) control automatic crash/error reports and the telemetry master switch. Both automatic options are off by default. A qualifying crash still asks for consent unless **Disable All Telemetry** was enabled before restarting.
+Use **Settings → Telemetry → Report a Bug…** to prepare attachments and open the structured GitHub issue form with environment details prefilled. Saved attachment defaults initialize each manual report; manual choices do not change those defaults. You can report on GitHub without a Sentry upload. Local development builds never upload to Sentry.
 
-Sentry reports complement an issue with reproduction steps; they do not capture every bug or prove its cause. You can always report a problem here without enabling telemetry.
+Read [Telemetry](Telemetry) for consent, attachments, collected data, privacy and reporting limitations. Sentry reports complement reproduction steps and do not capture every bug or prove its cause.

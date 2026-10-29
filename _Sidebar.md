@@ -6,6 +6,7 @@
     * [Graphics and Display](Configuration-Graphics)
     * [Trackpad](Configuration-Trackpad)
     * [Game and Interface](Configuration-Game-and-Interface)
+    * [Telemetry](Telemetry)
   * [User Data and Logs](User-Data)
   * [Troubleshooting](Troubleshooting)
   * [Getting Help](Getting-Help)

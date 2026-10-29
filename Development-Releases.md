@@ -163,3 +163,7 @@ players after its commit reaches `main` and their tap is refreshed.
 The inputs are version-pinned; byte-for-byte identical DMGs are not currently
 claimed. See [distribution details](Development-Distribution) for the trust process
 and packaging constraints.
+
+## Release-only reporting
+
+The release pipeline sets `ZKMACOS_RELEASE_BUILD=1`, compiling Sentry reporting into that release build. Ordinary `scripts/build-app.sh` builds omit it and cannot upload Sentry events or attachments, regardless of saved telemetry settings. Build metadata records `build_kind`. Do not opt local development builds into the release flag.
