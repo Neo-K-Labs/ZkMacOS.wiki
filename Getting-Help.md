@@ -1,0 +1,15 @@
+## Questions about this port
+
+For installation, macOS settings, or general ZkMacOS questions, start with [Installation](Installation), [Configuration](Configuration), and [Troubleshooting](Troubleshooting). You can email the maintainer at [ketchup@smkt.ca](mailto:ketchup@smkt.ca).
+
+If something clearly looks wrong, use [Reporting Bugs](Reporting-Bugs) and the [ZkMacOS issue tracker](https://github.com/smallketchup82/ZkMacOS/issues). A public issue keeps reproduction steps and fixes in one place. Email is also useful for arranging how to share a log that contains private information; do not post credentials publicly.
+
+## Questions about playing Zero-K
+
+The [official Zero-K site](https://zero-k.info/) has the game’s normal player resources and community links. Those resources can help with units, strategy, controls and gameplay. ZkMacOS keeps the existing lobby, multiplayer, spectating, downloads and AI skirmishes.
+
+Do not ask the official developers to support this unofficial macOS client or send them port-specific crash/rendering reports. Start with this project’s tracker so the port can be investigated first.
+
+## Fixes and documentation changes
+
+Read [Contributing](Contributing) before opening a PR. Engine, lobby and launcher changes belong in different forks; documentation belongs in this wiki.
