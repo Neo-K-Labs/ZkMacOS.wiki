@@ -1,6 +1,6 @@
 ## Reporting controls
 
-Open **Settings → Telemetry** in the lobby. All switches start off. Sentry uploads are available only in builds produced by the release pipeline. Ordinary local builds never send Sentry reports or show crash-report prompts; their **Report a Bug…** button can still open GitHub with build details.
+Open **Settings → Telemetry** in the lobby. Automatic Crash Reporting starts on; Automatic Error Reporting, all attachment switches and Disable All Telemetry start off. Existing saved choices are preserved. Telemetry is used only to fix bugs and crashes. Sentry uploads are available only in builds produced by the release pipeline. Ordinary local builds never send Sentry reports or show crash-report prompts; their **Report a Bug…** button can still open GitHub with build details.
 
 | Setting | Behavior |
 | --- | --- |
