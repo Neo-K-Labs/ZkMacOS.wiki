@@ -1,6 +1,6 @@
 ## Questions about this port
 
-For installation, macOS settings, or general ZkMacOS questions, start with [Installation](Installation), [Configuration](Configuration), and [Troubleshooting](Troubleshooting). You can email the maintainer at [ketchup@smkt.ca](mailto:ketchup@smkt.ca).
+For installation, macOS settings, or general ZkMacOS questions, start with [Installation](Installation), [Configuration](Configuration), and [Troubleshooting](Troubleshooting). You can ask the maintainer questions by email at [ketchup@smkt.ca](mailto:ketchup@smkt.ca) or in the [ZkMacOS forum thread](https://zero-k.info/Forum/Thread/40303?postID=278311).
 
 If something clearly looks wrong, use [Reporting Bugs](Reporting-Bugs) and the [ZkMacOS issue tracker](https://github.com/smallketchup82/ZkMacOS/issues). A public issue keeps reproduction steps and fixes in one place. Email is also useful for arranging how to share a log that contains private information; do not post credentials publicly.
 
