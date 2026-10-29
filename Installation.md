@@ -20,7 +20,7 @@ app. Homebrew is needed only for the optional Homebrew method below.
    The lobby downloads the game and required maps as needed; these are not
    included in the DMG.
 
-Place the checksum file beside the DMG and verify it in Terminal from that
+(Optional) Place the checksum file beside the DMG and verify it in Terminal from that
 directory:
 
 ```sh
