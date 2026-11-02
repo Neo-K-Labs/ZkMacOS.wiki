@@ -13,7 +13,7 @@ app. Homebrew is needed only for the optional Homebrew method below.
 ## Download the DMG and install the app
 
 1. Open the [latest ZkMacOS release](https://github.com/smallketchup82/ZkMacOS/releases/latest)
-   and download `Zero-K-macOS-arm64.dmg` and its `.sha256` checksum file.
+   and download `Zero-K-macOS-arm64.dmg` and (optionally) its `.sha256` checksum file.
 2. Open the DMG and drag **Zero-K** onto **Applications** using the arrow.
 3. Eject the disk image and open **Zero-K.app** from Applications.
 4. Approve the app in macOS if needed, then sign in or choose offline play.
