@@ -1,28 +1,21 @@
 ## In-app updates
 
-Sparkle checks for stable releases in the background and provides a native
+ZkMacOS checks for stable releases in the background and provides an
 update window to download, verify, and install them. Choose **Zero-K → Check for
 Updates…** in the application menu, or toggle **Zero-K → Check Automatically**.
-The launcher does not add a separate menu bar icon.
 Automatic checks are enabled by default; unattended installation is off by
-default. Checks follow Sparkle's schedule rather than running on every launch.
+default. Update checks follow a specific schedule rather than running on every launch.
 
 If an update is ready while you are playing, finish your match and quit Zero-K
 normally. Installation and relaunch wait until the helper and engine exit;
-the updater does not forcibly stop a match. Failed background checks do not
-block startup. Both the signed update feed and the DMG are hosted as GitHub
-release assets; no separate server or GitHub Pages site is needed.
-
-Existing versions with the old GitHub update dialog need one manual or
-Homebrew upgrade to receive Sparkle. You can still quit the game and replace
-the app from a downloaded DMG. Settings, downloaded content, and saves remain
-in Application Support with either update method.
+the updater does not forcibly stop a match.
 
 ## Replace the app manually
 
-Finish your game and quit Zero-K completely. Download the new DMG from [Releases](https://github.com/smallketchup82/ZkMacOS/releases/latest), then replace the old app in Applications with the new one. [Installation](Installation) covers checksum verification and macOS approval.
+Sometimes, you might need to update manually, say if a release pushes a faulty auto updater.
+In such a scenario, finish any ongoing games and quit Zero-K completely. Download the new DMG from [Releases](https://github.com/smallketchup82/ZkMacOS/releases/latest), then replace the old app in Applications with the new one. [Installation](Installation) covers checksum verification and macOS approval instructions.
 
-Your [Application Support](User-Data) folder stays in place. The new app may show its first-launch warning again; this does not mean your settings were erased.
+Your [user data](User-Data) is located separately from the `Zero-K.app` file, so it will remain safe during a manual update. The newly downloaded app version may show its first-launch warning again; this does not mean your settings were erased, this is intended.
 
 ## Optional: update through Homebrew
 
