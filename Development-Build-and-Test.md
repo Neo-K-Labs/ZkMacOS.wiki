@@ -20,6 +20,17 @@ Close a running copy of `dist/Zero-K.app` before rebuilding it. To open the resu
 
 That command launches another app instance; do not use it when a game you want to keep is already running. You can instead open the built app yourself when ready.
 
+## Run the launcher in Xcode
+
+Build the local game bundle, then open the launcher project:
+
+```sh
+./scripts/build-app.sh --dev
+open app/Launcher/ZkMacOS.xcodeproj
+```
+
+Run the launcher from Xcode. The development launcher uses the locally built game; rerun the build command when changing game-side code.
+
 ## Incremental builds
 
 Ninja recompiles affected engine files and relinks. Lobby, helper, defaults and packaging edits do not require cleaning the engine. Existing source downloads, Mesa and compiler outputs are reused when their inputs match. Adjust `BUILD_JOBS` for your machine; the normal default is five engine jobs.

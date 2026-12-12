@@ -12,11 +12,11 @@ app. Homebrew is needed only for the optional Homebrew method below.
 
 ## Download the DMG and install the app
 
-1. Open the [latest ZkMacOS release](https://github.com/smallketchup82/ZkMacOS/releases/latest)
+1. Open the [latest ZkMacOS release](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest)
    and download `Zero-K-macOS-arm64.dmg` and (optionally) its `.sha256` checksum file.
 2. Open the DMG and drag **Zero-K** onto **Applications** using the arrow.
 3. Eject the disk image and open **Zero-K.app** from Applications.
-4. Approve the app in macOS if needed, then sign in or choose offline play.
+4. Approve the app in macOS if needed. Choose **Play** in the launcher, then sign in or choose offline play in the Zero-K lobby.
    The lobby downloads the game and required maps as needed; these are not
    included in the DMG.
 
@@ -47,7 +47,7 @@ See [Apple’s app approval instructions](https://support.apple.com/en-us/102445
 
 ## First launch
 
-A startup dialog explains that this client is unofficial and experimental. Choose **I Understand** to continue. You can use a normal Zero-K account or offline play; Steam is optional. For Steam login, start the regular Steam client and sign in before opening Zero-K.
+A startup dialog explains that this client is unofficial and experimental. Choose **I Understand** to continue. Use **Settings → General** in the launcher to choose whether to sign in through Steam and whether to start Steam automatically. If Steam is disabled or unavailable, use a Zero-K account or offline play in the lobby.
 
 Continue to [Configuration](Configuration), [Updating and Uninstalling](Updating-and-Uninstalling), or [Troubleshooting](Troubleshooting).
 
@@ -57,7 +57,7 @@ Install [Homebrew](https://brew.sh/) if you do not have it, then add this
 repository as a tap and install the cask:
 
 ```sh
-brew tap smallketchup82/zkmacos https://github.com/smallketchup82/ZkMacOS.git
+brew tap smallketchup82/zkmacos https://github.com/Neo-K-Labs/ZkMacOS.git
 brew trust --cask smallketchup82/zkmacos/zkmacos
 brew install --cask smallketchup82/zkmacos/zkmacos
 ```

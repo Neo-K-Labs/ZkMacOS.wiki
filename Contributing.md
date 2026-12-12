@@ -2,7 +2,7 @@ ZkMacOS spans several repositories. Put the change in the repository that owns t
 
 ## Before changing code
 
-Search [issues](https://github.com/smallketchup82/ZkMacOS/issues) for the problem. For a large feature or architectural change, open an issue to discuss the concrete behavior first. A [bug report](Reporting-Bugs) is useful even if you cannot provide a fix.
+Search [issues](https://github.com/Neo-K-Labs/ZkMacOS/issues) for the problem. For a large feature or architectural change, open an issue to discuss the concrete behavior first. A [bug report](Reporting-Bugs) is useful even if you cannot provide a fix.
 
 Use the existing architecture and coding style. Keep related functionality together, avoid abstractions without a demonstrated need, and leave unrelated refactoring out of the PR. Read any `AGENTS.md`, contribution instructions and license headers in the component you edit.
 
@@ -10,14 +10,14 @@ Use the existing architecture and coding style. Keep related functionality toget
 
 | Change | PR target |
 | --- | --- |
-| App bootstrap, defaults, build/release scripts, packaging and central tests | [ZkMacOS](https://github.com/smallketchup82/ZkMacOS), `main` |
-| Engine rendering, input, Retina, platform behavior or native menus | [RecoilEngine fork](https://github.com/smallketchup82/RecoilEngine), `macos/2026.07.04` |
-| Lobby settings and bundled macOS game widgets | [Chobby fork](https://github.com/smallketchup82/Chobby), `macos-port` |
-| Launcher and native Steam helper | [Infrastructure fork](https://github.com/smallketchup82/Zero-K-Infrastructure), `macos-port` |
+| App bootstrap, defaults, build/release scripts, packaging and central tests | [ZkMacOS](https://github.com/Neo-K-Labs/ZkMacOS), `main` |
+| Engine rendering, input, Retina, platform behavior or native menus | [RecoilEngine fork](https://github.com/Neo-K-Labs/RecoilEngine), the branch recorded in `sources.lock.json` |
+| Lobby settings and bundled macOS game widgets | [Chobby fork](https://github.com/Neo-K-Labs/Chobby), `macos-port` |
+| Native Steam helper | [Infrastructure fork](https://github.com/smallketchup82/Zero-K-Infrastructure), `macos-port` |
 | AI/AngelScript ARM64 support | [CircuitAI fork](https://github.com/smallketchup82/CircuitAI), `codex/macos-arm64` |
 | Player/developer guides | This wiki; see the documentation section below |
 
-The engine version branch may change when Zero-K changes its required release. Check the current [source lock](https://github.com/smallketchup82/ZkMacOS/blob/main/sources.lock.json) and [Engine Updates](Development-Engine-Updates), rather than guessing a newer upstream target.
+The engine version branch may change when Zero-K changes its required release. Check the current [source lock](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/sources.lock.json) and [Engine Updates](Development-Engine-Updates), rather than guessing a newer upstream target.
 
 ## Develop and verify
 
@@ -49,7 +49,7 @@ For a change spanning components, link the related PRs. Merge/push the component
 The wiki is a separate Git repository:
 
 ```sh
-git clone https://github.com/smallketchup82/ZkMacOS.wiki.git
+git clone https://github.com/Neo-K-Labs/ZkMacOS.wiki.git
 cd ZkMacOS.wiki
 ```
 

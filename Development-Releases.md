@@ -8,7 +8,7 @@ Build and prepare a release locally with one command:
 ./scripts/create-release.py --iterm
 ```
 
-Authenticate once with `gh auth login` and install the dependencies in the [Brewfile](https://github.com/smallketchup82/ZkMacOS/blob/main/Brewfile).
+Authenticate once with `gh auth login` and install the dependencies in the [Brewfile](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/Brewfile).
 Run from a clean `main` matching GitHub `main`; the pinned engine, lobby, helper
 checkouts must be clean at their pinned commits, including engine submodules. The script uses your existing
 local engine/Mesa/compiler caches, so unchanged native code is not rebuilt.

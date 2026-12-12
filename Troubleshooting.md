@@ -2,7 +2,7 @@ Start with the [known issues](Known-Issues) and note your installed release. If 
 
 ## macOS blocks the app
 
-The app is ad-hoc signed, not Developer ID signed or notarized. Download it from this project’s [Releases](https://github.com/smallketchup82/ZkMacOS/releases), verify the checksum, and follow [Installation → macOS approval](Installation#approve-the-downloaded-app-in-macos). Only approve a copy you trust. A Sparkle update signature is separate from Apple’s initial approval process.
+The app is ad-hoc signed, not Developer ID signed or notarized. Download it from this project’s [Releases](https://github.com/Neo-K-Labs/ZkMacOS/releases), verify the checksum, and follow [Installation → macOS approval](Installation#approve-the-downloaded-app-in-macos). Only approve a copy you trust. A Sparkle update signature is separate from Apple’s initial approval process.
 
 ## The app does not start
 
@@ -16,7 +16,7 @@ Start the normal macOS Steam client and sign in first, then fully quit and reope
 
 ## Graphics are slow, distorted, or missing
 
-Start with Low graphics, **Retina text and UI**, and MetalFX, HDR, GPU sharing and DisplayLink off. Fully restart after changing Retina mode. Compare the same map and camera before and after changing one setting. Full Retina draws more world pixels; optional features do not guarantee a speedup.
+Start with Low graphics, **Interface Only** Retina, and MetalFX, HDR, GPU sharing and DisplayLink off. Quit Zero-K before turning Retina on or off. Compare the same map and camera before and after changing one setting. Full Retina draws more world pixels; optional features do not guarantee a speedup.
 
 For HDR brightness or color problems, test with **macOS HDR display output** off first. This is separate from the game’s lighting/HDR controls. If enabling a feature logs a fallback warning, include that warning in your report.
 
@@ -26,7 +26,7 @@ This is an unresolved reported issue during some live multiplayer joins. Capture
 
 ## A display setting does not apply
 
-Retina mode and notchful fullscreen need a complete app quit/reopen. Starting a new battle is not a full restart. Graphics features added in newer source may be absent from an older release. Check the option’s [configuration page](Configuration) before editing files.
+Quit the running game before turning Retina on or off or changing Notchful Fullscreen. Switching between Interface Only and Full Retina is supported while the game is running. Graphics features added in newer source may be absent from an older release. Check the option’s [configuration page](Configuration) before editing files.
 
 ## Trackpad gestures are unexpected
 
@@ -36,9 +36,11 @@ Disable three-finger tilt and use Option + two fingers. Check system-reserved ge
 
 Finish the game and quit normally; Sparkle waits for the engine and helper to exit. Do not run Homebrew upgrades at the same time. You can replace the app with the latest DMG while keeping [Application Support](User-Data). Local builds without the public verification key have updating disabled. See [Updating and Uninstalling](Updating-and-Uninstalling).
 
-## The server requires another engine version
+## Play is unavailable
 
-A matching version string alone does not make a different engine compatible. Check for a new ZkMacOS release and include the server’s required version in a report. Do not edit the reported version to bypass the check. Port maintainers follow [Engine Updates](Development-Engine-Updates).
+If the launcher says **Update ZkMacOS to play**, its compatibility check found a mismatch. Open **Settings → General → Updates** and select **Check for Updates…**. If no update is available, include your release and the component named by the launcher when [reporting the problem](Reporting-Bugs).
+
+If the launcher says it could not verify versions with the lobby, check your connection and select **Check Again**. A failed network check is different from a confirmed version mismatch. A matching version string alone does not make a different engine compatible; do not edit it to bypass the check. Port maintainers follow [Engine Updates](Development-Engine-Updates).
 
 ## Build or release failures
 

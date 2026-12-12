@@ -1,4 +1,4 @@
-The port adds native trackpad events to Zero-K’s camera controls. Open **Settings → Camera → Trackpad** in game.
+The port adds native trackpad events to Zero-K’s camera controls. Open **Settings → Game → Input** in the launcher or **Settings → Camera → Trackpad** in game.
 
 ## Gestures
 

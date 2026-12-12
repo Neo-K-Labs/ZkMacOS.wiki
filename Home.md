@@ -13,9 +13,9 @@ This is an unofficial, experimental client. The Zero-K developers do not endorse
 
 Homebrew is an [optional installation convenience](Installation#optional-homebrew-installation). The DMG is the primary download.
 
-## Two places to configure
+## Where to configure
 
-The lobby's **Graphics** settings and the game's **Settings → Graphics → Display** menu share the macOS display options. [Trackpad controls](Configuration-Trackpad) live in the in-game camera settings. [Game and interface settings](Configuration-Game-and-Interface) cover startup announcements, cursor capture, and window behavior.
+Open **Settings** in the graphical launcher to configure the app before pressing **Play**. **Game** contains macOS display and trackpad options; normal Zero-K controls and gameplay settings remain in the lobby and in-game menus. See [Configuration](Configuration) for which set of controls to use.
 
 Settings and downloaded content live in [Application Support](User-Data), separately from the app. Updating the app does not reset that data.
 
@@ -23,6 +23,6 @@ Settings and downloaded content live in [Application Support](User-Data), separa
 
 Start with [Environment Setup](Development-Setup), then [Building and Testing](Development-Build-and-Test). The [release guide](Development-Releases) builds locally and opens an unpublished GitHub draft for you to edit and publish. [Contributing](Contributing) explains which fork should receive a PR.
 
-The engine, lobby, launcher and AI are separate repositories pinned by the [source lock](https://github.com/smallketchup82/ZkMacOS/blob/main/sources.lock.json). [Engine updates](Development-Engine-Updates) merge the next release tag required by Zero-K into the macOS fork.
+The graphical launcher is built from this repository. The engine, lobby and Steam helper use sources pinned by the [source lock](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/sources.lock.json). [Engine updates](Development-Engine-Updates) merge the next release tag required by Zero-K into the macOS fork.
 
-These guides describe the current source. Older published releases may have fewer settings; check your installed release before reporting a missing option. See [Known Issues](Known-Issues) for the current limitations and [the README](https://github.com/smallketchup82/ZkMacOS#what-this-adds-to-zero-k) for the feature/difference list.
+These guides describe the current source. Older published releases may have fewer settings; check your installed release before reporting a missing option. See [Known Issues](Known-Issues) for the current limitations and [the README](https://github.com/Neo-K-Labs/ZkMacOS#what-this-adds-to-zero-k) for the feature/difference list.

@@ -25,8 +25,7 @@ no independent feed hosting is needed. The release workflow requires the
 see [Creating a Release](Development-Releases) for key handling and backup. The app verifies feed and archive
 signatures before extraction. It defers installation/relaunch until its helper
 and engine processes exit. Users can check manually or disable automatic checks
-from **Zero-K → Check for Updates… / Check Automatically** in the application menu. Existing installations need one manual/Homebrew
-upgrade to receive this updater.
+from **Settings → General → Updates** in the graphical launcher. If your installed version does not have the updater, install a current DMG or upgrade through Homebrew once.
 
 Local builds without a public key leave updating disabled. The Sparkle
 framework is copied intact, including its universal binaries, symlinks and

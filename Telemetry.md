@@ -1,12 +1,12 @@
 ## Reporting controls
 
-Open **Settings → Telemetry** in the lobby. Automatic Crash Reporting starts on; Automatic Error Reporting, all attachment switches and Disable All Telemetry start off. Existing saved choices are preserved. Telemetry is used only to fix bugs and crashes. Sentry uploads are available only in builds produced by the release pipeline. Ordinary local builds never send Sentry reports or show crash-report prompts; their **Report a Bug…** button can still open GitHub with build details.
+Open **Settings → Telemetry** in the graphical launcher. **Automatically report crashes** starts on; **Automatically report errors**, all attachment switches and **Completely disable telemetry** start off. Existing saved choices are preserved. Telemetry is used only to fix bugs and crashes. Sentry uploads are available only in builds produced by the release pipeline. Ordinary local builds never send Sentry reports or show crash-report prompts; their **Report a Bug…** button can still open GitHub with build details.
 
 | Setting | Behavior |
 | --- | --- |
-| Automatic Crash Reporting | Sends qualifying macOS-port crashes without asking |
-| Automatic Error Reporting | Independently sends recognized macOS-port errors |
-| Disable All Telemetry | Requires a full app restart, including when turning it off. Forces both automatic options off, suppresses crash prompts and prevents all Sentry requests |
+| Automatically report crashes | Sends qualifying macOS-port crashes without asking |
+| Automatically report errors | Independently sends recognized macOS-port errors |
+| Completely disable telemetry | Requires a full app restart, including when turning it off. Forces both automatic options off, suppresses crash prompts and prevents all Sentry requests |
 
 With automatic crash reporting off, a qualifying crash offers a review dialog before sending. You can decline. Apple sometimes writes the crash report after the app exits, so the offer may appear on the next launch. Turning the master switch off does not restore automatic reporting.
 

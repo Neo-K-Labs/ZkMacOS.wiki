@@ -1,4 +1,12 @@
-Use the lobby and in-game menus before editing configuration files. These pages cover the macOS additions; Zero-K’s normal gameplay settings are still available.
+Open **Settings** in the graphical launcher to configure the app before starting Zero-K. These pages cover the macOS additions; Zero-K’s normal gameplay settings remain in the lobby and in-game menus.
+
+| Launcher tab | What it covers |
+| --- | --- |
+| **General** | Launcher behavior, Steam integration and updates |
+| **Game** | Display, trackpad, map downloads, start messages and experimental graphics |
+| **Telemetry** | Reporting preferences and manual bug reports |
+| **Maintenance** | User data and settings maintenance |
+| **About** | App and component information |
 
 | Page | What it covers |
 | --- | --- |
@@ -18,19 +26,20 @@ saved in `startup-warning-versions.json` in your Application Support data.
 | --- | --- |
 | Lobby and game display | Windowed |
 | Graphics preset | Low |
-| Retina mode | Retina text and UI |
+| Retina mode | Interface Only |
+| FPS Limit | 60 FPS unless a value is already saved |
 | Trackpad camera controls | Enabled |
 | Three-finger tilt | Disabled; use Option + two fingers |
 | Lock Cursor to Window | Disabled |
 | Native FPS counter | Enabled |
 | macOS HDR display output | Disabled |
 | Experimental DisplayLink frame pacing | Disabled; toggle in Graphics (lobby) or Graphics → Display (game) |
-| ZkMacOS start message and commander marker | Both enabled; toggle separately in lobby Settings → Game |
+| Game start warning and map marker | Warning off, map marker on; toggle separately in launcher **Settings → Game** |
 | VSync | Forced on |
 
 ## Applying changes
 
-Retina mode and notchful fullscreen require quitting the whole app and reopening it. Starting another battle is not enough. MetalFX, macOS HDR output, GPU resource sharing, DisplayLink, and trackpad toggles apply immediately. The startup announcement settings are read when each new game starts.
+Quit the running Zero-K game before enabling or disabling Retina or changing Notchful Fullscreen. You can switch between Interface Only and Full Retina while the game is running. MetalFX, HDR Output, GPU Resource Sharing, DisplayLink Frame Pacing, and trackpad toggles can be changed while the game is running. The start message settings apply when a match starts.
 
 Updating the app preserves saved preferences. These defaults apply to a new profile, not every update.
 

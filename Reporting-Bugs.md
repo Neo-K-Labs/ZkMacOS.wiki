@@ -1,4 +1,4 @@
-Report ZkMacOS problems in [this project’s issue tracker](https://github.com/smallketchup82/ZkMacOS/issues). Do not send port-specific reports to the official Zero-K developers.
+Report ZkMacOS problems in [this project’s issue tracker](https://github.com/Neo-K-Labs/ZkMacOS/issues). Do not send port-specific reports to the official Zero-K developers.
 
 ## Before opening an issue
 
@@ -10,7 +10,7 @@ Report ZkMacOS problems in [this project’s issue tracker](https://github.com/s
 
 ## What to include
 
-Copy this into a [new issue](https://github.com/smallketchup82/ZkMacOS/issues/new) and fill in what you know:
+Copy this into a [new issue](https://github.com/Neo-K-Labs/ZkMacOS/issues/new) and fill in what you know:
 
 ```text
 Summary:

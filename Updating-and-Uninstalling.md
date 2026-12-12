@@ -1,10 +1,6 @@
 ## In-app updates
 
-ZkMacOS checks for stable releases in the background and provides an
-update window to download, verify, and install them. Choose **Zero-K → Check for
-Updates…** in the application menu, or toggle **Zero-K → Check Automatically**.
-Automatic checks are enabled by default; unattended installation is off by
-default. Update checks follow a specific schedule rather than running on every launch.
+In the graphical launcher, open **Settings → General → Updates**. Select **Check for Updates…** to check manually, or change **Install updates automatically**. Automatic updates are enabled by default in releases with Sparkle configured. The launcher checks at startup and schedules checks hourly while open. During a compatibility failure or when the lobby check is unavailable, it schedules checks every 30 minutes while open.
 
 If an update is ready while you are playing, finish your match and quit Zero-K
 normally. Installation and relaunch wait until the helper and engine exit;
@@ -13,7 +9,7 @@ the updater does not forcibly stop a match.
 ## Replace the app manually
 
 Sometimes, you might need to update manually, say if a release pushes a faulty auto updater.
-In such a scenario, finish any ongoing games and quit Zero-K completely. Download the new DMG from [Releases](https://github.com/smallketchup82/ZkMacOS/releases/latest), then replace the old app in Applications with the new one. [Installation](Installation) covers checksum verification and macOS approval instructions.
+In such a scenario, finish any ongoing games and quit Zero-K completely. Download the new DMG from [Releases](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest), then replace the old app in Applications with the new one. [Installation](Installation) covers checksum verification and macOS approval instructions.
 
 Your [user data](User-Data) is located separately from the `Zero-K.app` file, so it will remain safe during a manual update. The newly downloaded app version may show its first-launch warning again; this does not mean your settings were erased, this is intended.
 

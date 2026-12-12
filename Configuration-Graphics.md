@@ -1,31 +1,24 @@
-Open **Graphics** in the lobby or **Settings → Graphics → Display** in game. The macOS display options are shared between the two.
+Open **Settings → Game** in the graphical launcher. **Display** contains Retina, MetalFX, FPS Limit and Notchful Fullscreen; **Experimental** contains HDR Output, GPU Resource Sharing and DisplayLink Frame Pacing. In-game **Settings → Graphics → Display** also has engine display options.
 
 ## Start with the defaults
 
-Fresh profiles use **Low** graphics, windowed mode, and **Retina text and UI**. VSync is forced on; the lobby’s VSync/frame-limiter control is hidden on macOS. Higher presets and optional effects may expose rendering problems or cost more GPU time.
+Fresh profiles use **Low** graphics, windowed mode, **Interface Only** Retina, and a **60 FPS** limit. Existing saved FPS limits are preserved. Set the limit in the launcher. Higher presets and optional effects may expose rendering problems or cost more GPU time.
 
 For a rendering or performance problem, first compare the default setup with MetalFX, HDR, GPU resource sharing and DisplayLink disabled. Change one option at a time and keep the same scene. [Reporting Bugs](Reporting-Bugs) lists the settings to include in a report.
 
 ## Retina modes, MetalFX and FPS
 
-Choose **Retina / High-DPI** in the **lobby's Graphics settings**, directly below
-**Graphics Driver Selected**, or use **in-game Settings → Graphics → Display**.
-The setting is shared between the lobby and game.
+Choose **Retina mode** in the launcher under **Settings → Game → Display**. In-game labels may differ.
 
 | Mode | Effect |
 | --- | --- |
-| Standard | Standard-resolution world and UI; lowest rendering bandwidth |
-| Retina text and UI | Crisp UI and text with the world at standard resolution; the default balance |
+| Off | Standard-resolution world and UI; lowest rendering bandwidth |
+| Interface Only | Renders text and UI at native resolution and the world at standard resolution |
 | Full Retina | Renders the world at Retina resolution too; costs more GPU time and bandwidth |
 
-**Quit Zero-K completely and reopen it after changing Retina mode.** Starting
-another battle is not enough.
+Quit Zero-K before switching Retina on or off. When Retina is already on, you can switch between Interface Only and Full Retina while the game runs.
 
-Toggle **MetalFX spatial upscaling** below the Retina setting in the lobby's
-Graphics settings, or in **in-game Settings → Graphics → Display**. It applies
-immediately to the lower-resolution world in **Retina text and UI** mode on a
-Retina display; text and UI still draw at native resolution. Standard and Full
-Retina modes do not use it. If MetalFX is unavailable or fails, the engine logs
+Toggle **MetalFX Upscaling** below Retina mode in the launcher. When Retina is set to **Interface Only**, it upscales the lower-resolution world while text and UI draw at native resolution. It does not apply when Retina is off or set to Full Retina. If MetalFX is unavailable or fails, the engine logs
 the reason and uses the existing bilinear scaling.
 
 MetalFX is off by default. The bundled Mesa bridge can share GPU textures with
@@ -43,12 +36,13 @@ MacMetalFXSpatial = 1
 Set `MacMetalFXSpatial = 0` to disable it. The lobby reads this shared engine
 setting, so an older saved lobby selection does not override manual edits.
 
-Toggle **GPU resource sharing** in the same lobby Graphics or in-game Display
-menu. It applies immediately and is off by default. The manual setting is
+Under **Settings → Game → Experimental**, toggle **GPU Resource Sharing**. It applies while the game runs and is off by default. The manual setting is
 `MacGPUSharing = 1`; use `0` for the CPU staging compatibility path. HDR display
 output always uses shared textures, even when this switch is off. Older or incompatible Mesa libraries fall back
 automatically and log a `[MacGPUSharing]` warning. That fallback can cost more
 bandwidth and GPU/CPU synchronization time.
+
+Set **FPS Limit** in the launcher to **Refresh Rate**, **30 FPS**, **60 FPS**, **120 FPS**, or **Unlimited**. Unlimited disables display pacing and takes precedence over DisplayLink Frame Pacing. The control limits how often Zero-K draws, not the simulation speed.
 
 Toggle **Show native FPS counter** in the same in-game Display menu, or use
 `/fps`. It displays FPS, average frame interval, and the current Retina mode,
@@ -56,8 +50,7 @@ which helps compare UI-only and Full Retina performance.
 
 ## macOS HDR display output
 
-Enable **macOS HDR display output** in the lobby's **Graphics** settings or
-**in-game Settings → Graphics → Display**. It applies immediately in all three
+Enable **HDR Output** in the launcher's **Settings → Game → Experimental** section. It applies immediately in all three
 Retina modes and is off by default. It preserves bright values from the game's
 existing lighting for an HDR display, without adding color grading, highlight
 expansion or another bloom effect. Opaque UI white stays at normal brightness.
@@ -75,15 +68,13 @@ time. See [HDR internals and validation](Development-Rendering-HDR).
 
 ## Experimental DisplayLink frame pacing
 
-Toggle **Experimental DisplayLink frame pacing** in the same Graphics/Display menu. It applies immediately and defaults to **Off**. The manual engine setting is `MacDisplayLink = 1`; use `0` to disable it.
+Toggle **DisplayLink Frame Pacing** in the launcher's **Settings → Game → Experimental** section. It applies immediately and defaults to **Off**. The manual engine setting is `MacDisplayLink = 1`; use `0` to disable it.
 
 The feature uses `CAMetalDisplayLink` to pace presentation around display updates. It works with shared GPU textures, HDR output, and the reusable Metal upload path. Earlier measurements did not establish a general performance improvement and sometimes regressed, so it remains optional. Render-loop FPS alone does not establish smoother displayed frames. See [the measurements](Development-Rendering-MetalFX#experimental-cametaldisplaylink-2026-10-27).
 
 ## Notchful fullscreen
 
-Enable **Notchful fullscreen** in the lobby's **Graphics** settings or
-**Settings → Graphics → Display** in game. It is off by default. Quit Zero-K
-completely and reopen it after changing the setting, then select fullscreen.
+Enable **Notchful Fullscreen** in the launcher's **Settings → Game → Display** section while Zero-K is closed. It is off by default. Start Zero-K and select fullscreen.
 
 The resource HUD switches automatically when fullscreen actually covers the
 notch area. It reads the current display's notch boundaries from macOS and
@@ -118,9 +109,10 @@ MacMetalFXSpatial = 0
 MacHDR = 0
 MacGPUSharing = 0
 MacDisplayLink = 0
+MacFPSLimit = 60
 MacNotchFullscreen = 0
 ShowFPS = 1
 VSync = 1
 ```
 
-`MacRetinaMode` uses `0` for Standard, `1` for Retina text and UI, and `2` for Full Retina. Other switches use `0`/`1`. A stale lobby save does not overwrite manual edits to the shared macOS display options. Keep VSync enabled.
+`MacRetinaMode` uses `0` for Standard, `1` for Retina text and UI, and `2` for Full Retina. `MacFPSLimit` uses `0` for Refresh Rate and `-1` for Unlimited; fixed limits are `30`, `60`, and `120`. Other switches use `0`/`1`. A stale lobby save does not overwrite manual edits to the shared macOS display options. Keep VSync enabled.

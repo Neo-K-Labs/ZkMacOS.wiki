@@ -1,9 +1,8 @@
 Zero-K's server chooses the required engine version. The macOS build must use
 that actual upstream release, not report a newer simulation as an older one.
-The current baseline is Recoil tag `2026.07.04`, which resolves to
-`de69361239d8c8b1012dba3f5aa3122954ea4da3`.
+Use [sources.lock.json](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/sources.lock.json) for the current source baseline. To identify what a published release actually bundles, inspect the lock file at that release’s tag instead.
 
-The port lives in the Recoil fork's `macos/2026.07.04` branch. All engine changes
+The port lives in the Recoil fork's versioned `macos/<version>` branches. All engine changes
 are ordinary commits there. Lobby changes live in the Chobby fork's `macos-port`
 branch. CircuitAI's Apple ARM64/AngelScript changes live in its own fork, and the
 engine commits the fork URL and exact submodule revision. Source preparation
@@ -22,7 +21,8 @@ rebuilding older game-compatible releases. For example, after setting
 cd external/recoil
 : "${ENGINE_RELEASE:?Set ENGINE_RELEASE to the release required by Zero-K}"
 git fetch upstream --tags
-git switch macos/2026.07.04
+: "${CURRENT_ENGINE_BRANCH:?Set CURRENT_ENGINE_BRANCH from recoil.branch in sources.lock.json}"
+git switch "$CURRENT_ENGINE_BRANCH"
 git switch -c "macos/$ENGINE_RELEASE"
 git merge --no-ff "refs/tags/$ENGINE_RELEASE"
 ```

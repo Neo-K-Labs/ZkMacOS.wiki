@@ -26,4 +26,4 @@
     * [Validation Backlog](Development-Validation)
     * [Portable Data Migration](Development-Migration)
 * [Licensing and Credits](Licensing-and-Credits)
-* [Source](https://github.com/smallketchup82/ZkMacOS) · [Downloads](https://github.com/smallketchup82/ZkMacOS/releases/latest)
+* [Source](https://github.com/Neo-K-Labs/ZkMacOS) · [Downloads](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest)
