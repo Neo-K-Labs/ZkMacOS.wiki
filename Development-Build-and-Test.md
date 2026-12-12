@@ -8,7 +8,7 @@ Quit any running copy of `dist/Zero-K.app`, then run
 ./scripts/build-app.sh
 ```
 
-Use `./scripts/build-app.sh --iterm` to open a new iTerm window. `--verbose` shows full live output and `--plain` uses ordinary text, as CI and redirected output do. **Engine compilation** follows Ninja’s completed tasks. A long link can leave the count unchanged. A spinner means there’s no measurable count.
+The build runs in the current terminal. `--verbose` shows full live output and `--plain` uses ordinary text, as CI and redirected output do. **Engine compilation** follows Ninja’s completed tasks. A long link can leave the count unchanged. A spinner means there’s no measurable count.
 
 | Stages | What to expect |
 | --- | --- |

@@ -10,22 +10,22 @@ The [local script](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/scripts/creat
 gh repo view smallketchup82/ZkMacOS --json nameWithOwner
 git status --short --branch
 git rev-parse HEAD
-./scripts/create-release.py --iterm --check
+./scripts/create-release.py --check
 ```
 
 Preflight checks tools, architecture, login, local and remote source, key pairing and release metadata. It can allow absent component checkouts or uninitialized modules at this stage. The build fetches missing inputs. The final check requires clean pinned checkouts and initialized recursive submodules.
 
-Pick the command for the result you want. Omit `--iterm` to stay in the current terminal.
+These commands run in the current terminal. Add `--plain` for ordinary text output.
 
 ```sh
 # Prepare signed files in dist/ without creating a draft
-./scripts/create-release.py --iterm --prepare-only
+./scripts/create-release.py --prepare-only
 
 # Build, upload a draft and open its editor
-./scripts/create-release.py --iterm
+./scripts/create-release.py
 
 # Prepend your own notes to GitHub’s generated notes
-./scripts/create-release.py --iterm --notes-file /path/to/release-notes.md
+./scripts/create-release.py --notes-file /path/to/release-notes.md
 
 # Create the draft and print its edit URL without opening a browser
 ./scripts/create-release.py --no-open
