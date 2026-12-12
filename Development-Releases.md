@@ -4,10 +4,10 @@ For maintainers, **local preparation creates an unpublished GitHub draft**. The 
 
 Start with [a configured Mac](Development-Setup), a GitHub CLI session (`gh auth login` if needed) and access to the existing [Sparkle key](#signing-configuration). Work from a clean `main` at GitHub’s current commit. Check the [component commits and submodules](Development-Setup#which-versions-am-i-building) before starting.
 
-The [local script](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/scripts/create-release.py) still names `smallketchup82/ZkMacOS`. Confirm that this resolves to `Neo-K-Labs/ZkMacOS` and that the selected source commit matches the intended repository before uploading. Stop if resolution or authentication fails.
+The [local script](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/scripts/create-release.py) targets `Neo-K-Labs/ZkMacOS`. Check the repository and source commit before preparing a draft.
 
 ```sh
-gh repo view smallketchup82/ZkMacOS --json nameWithOwner
+gh repo view Neo-K-Labs/ZkMacOS --json nameWithOwner
 git status --short --branch
 git rev-parse HEAD
 ./scripts/create-release.py --check
