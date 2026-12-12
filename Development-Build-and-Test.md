@@ -79,6 +79,24 @@ The reporting tests also depend on the Chobby pin. On [stable 202611.30.4](Devel
 
 ### Launcher and updater
 
+#### Developer settings
+
+Available in [source from 344c149](https://github.com/Neo-K-Labs/ZkMacOS/commit/344c149c54d93430c5ebd0b764a8d5acf6a71ed3). Older binaries, including 202612.12.0, predate these controls.
+
+1. Open **Settings → About** in the launcher. With no text field active, tap **D** three times within one second, then press **Return** within the next second. Use separate presses without modifiers.
+2. Open **General** and scroll below **Updates** to **Developer**. Repeat the sequence in About to hide the section. Visibility and channel survive restarts. Hiding the section leaves both controls unchanged.
+3. To check a candidate in a signed build, select **Pre-release** and use **Check for Updates…**. About displays the channel even if the section is hidden. Wait for an active Sparkle session to finish before switching back to **Stable**. Switching back never forces a downgrade.
+
+**Skip version checks for the next game launch** is for troubleshooting. It clears after a successful game start or launcher quit. Check the warning by Play. An unchecked game may be incompatible with multiplayer. The launcher checks again after the game exits. A valid `COMPAT_CHECK=true` or `COMPAT_CHECK=false` overrides the toggle. Other values fall through to the toggle and then the build default. Release builds check by default. Development builds skip by default, so use `COMPAT_CHECK=true` to exercise the gate.
+
+#### Signed channel checks
+
+Stable uses only the [latest signed feed](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest/download/appcast.xml). [Pre-release discovery](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/app/Launcher/ZkMacOS/UpdateChannel.swift) examines one page of 30 public GitHub releases and at most four recently published candidates with an uploaded appcast and DMG. The tagged feed must have a verified build number higher than both Stable and the installed build. Sparkle independently verifies the selected feed and update. Keep each tagged appcast, DMG and referenced delta together.
+
+Missing or invalid discovery data falls back to Stable. Sparkle needs a synchronous feed URL, so the launcher compares feeds ahead of scheduled checks. If the Mac wakes too late for a fresh comparison, use **Check for Updates…** to retry. For a smoke test, use an isolated app and profile with automatic updates off. Compare the offers on both channels without installing.
+
+#### Regression tests
+
 Use the same sources and build conditions as [the release checks](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/scripts/create-release.py). Compiling `app/main.swift` alone misses the graphical launcher and compatibility logic.
 
 ```sh
@@ -88,6 +106,7 @@ swiftc -D UPDATE_CHECK_TESTS -D ZKMACOS_PACKAGED -D ZKMACOS_RELEASE \
   -framework AppKit -F .cache/sparkle-2.10.1 -framework Sparkle \
   -Xlinker -rpath -Xlinker "$PWD/.cache/sparkle-2.10.1" \
   "$launcher/GameFiles.swift" "$launcher/GraphicalLauncher.swift" \
+  "$launcher/DeveloperShortcut.swift" "$launcher/UpdateChannel.swift" \
   "$launcher/ZeroKCompatibility.swift" "$launcher/CrashReporting.swift" \
   app/main.swift tests/check-updates.swift -o build/check-updates
 build/check-updates
