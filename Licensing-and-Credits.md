@@ -1,4 +1,4 @@
-The source repository’s [LICENSE](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/LICENSE) and [third-party notice file](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/docs/THIRD-PARTY.md) remain versioned with releases. The notice file is also bundled in `Zero-K.app/Contents/Resources/licenses/`; it is retained in the source repository because packaging consumes it.
+The source repository’s [LICENSE](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/LICENSE) and [third-party notice file](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/THIRD_PARTY.md) remain versioned with releases. The notice file is also bundled in `Zero-K.app/Contents/Resources/licenses/`; it is retained in the source repository because packaging consumes it.
 
 This application is an unofficial macOS build of Zero-K. Copyright remains
 with the respective authors. The application does not contain a player's
