@@ -1,5 +1,3 @@
-TEST (temporary wiki publishing check)
-
 ZkMacOS spans several repositories. Put the change in the repository that owns the behavior, and keep the central pins in sync after the source commits are ready.
 
 ## Before changing code
