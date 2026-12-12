@@ -32,7 +32,7 @@ Open **Settings → Game → Downloads & Storage**. If you keep downloading a ma
 
 | Setting | Default | How it works |
 | --- | --- | --- |
-| **ZkLib CDN Downloads** | On | Tries the mirror first for maps and replays, then Zero-K’s usual source. Quit the game before changing this. |
+| **ZkLib CDN Downloads** | On | Uses ZkLib for available game versions, maps and replays. Games use Rapid instead when it can reuse enough cached files or the mirror doesn’t work. Quit the game before changing this. |
 | **Stream Maps** | Off | Keeps maps temporarily on disk. Switching maps, leaving a room or quitting can clear them. |
 | **Maximum map cache size** | 10,240 MiB | Removes older downloads first and keeps the current map available. Enter `0` for unlimited space. |
 | **Remove unused maps after** | 90 days | Counts from the last play date, or from download if you haven’t played it. Enter `0` to disable age-based removal. |

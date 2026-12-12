@@ -1,6 +1,6 @@
 Zero-K is the strategy game. **ZkMacOS is the port that gets it running on Apple Silicon.** It packages a native launcher, the Recoil engine and Chobby lobby, a helper and the graphics stack. The game and maps arrive separately. If the lobby opens but you can’t join a battle, start with the handoff between the lobby and engine. If Play never becomes available, start in Swift.
 
-This walkthrough follows [ZkMacOS main at `071f78d`](https://github.com/Neo-K-Labs/ZkMacOS/blob/071f78da60b708f7636a6f694a3ecac47145125d/sources.lock.json). That snapshot pairs Recoil `2026.11.08` with support for `Zero-K v1.14.12.5`. [Release `202611.30.4`](https://github.com/Neo-K-Labs/ZkMacOS/blob/202611.30.4/sources.lock.json) pairs `2026.07.04` with `Zero-K v1.14.10.3`. Check the [version table](Development-Setup#which-versions-am-i-building) before comparing a player report with these sources.
+The launcher and engine walkthrough uses [main at `071f78d`](https://github.com/Neo-K-Labs/ZkMacOS/blob/071f78da60b708f7636a6f694a3ecac47145125d/sources.lock.json). The download section also covers the newer helper shipped in [stable `202612.12.1`](https://github.com/Neo-K-Labs/ZkMacOS/blob/202612.12.1/sources.lock.json). Both use Recoil `2026.11.08` and support `Zero-K v1.14.12.5`. Check the [version table](Development-Setup#which-versions-am-i-building) before comparing a player report with these sources.
 
 [Processes](#what-runs-where) · [Play](#from-play-to-a-match) · [Data and downloads](#where-the-files-go) · [Graphics](#from-opengl-to-the-display) · [Updates](#how-the-pieces-ship) · [Reporting](#what-leaves-the-mac) · [Source map](#where-to-make-a-change)
 
@@ -69,6 +69,12 @@ The normal writable root is `~/Library/Application Support/Zero-K`. Swift passes
 There’s a second fallback **inside the helper**. With the fast CDN enabled, the [map downloader](https://github.com/Neo-K-Labs/Zero-K-Infrastructure/blob/d8c8e6fc506d75cc971d9ed0b050cee4c80967b5/Shared/PlasmaDownloader/Torrents/TorrentDownloader.cs#L119-L142) tries candidate filenames and validates the result against torrent metadata. [WebFileDownload](https://github.com/Neo-K-Labs/Zero-K-Infrastructure/blob/d8c8e6fc506d75cc971d9ed0b050cee4c80967b5/Shared/PlasmaDownloader/WebFileDownload.cs#L103-L178) falls back to the official source when preferred attempts fail. Eligible replays have their own validation. A CDN miss alone needn’t fail the download.
 
 The helper stores downloaded maps under `cache/downloaded-maps/maps`. After completion Lua can rescan the virtual file system (VFS) to make the archive visible. Chobby also asks [Recoil’s cache code](https://github.com/Neo-K-Labs/RecoilEngine/blob/4a8a8621190bc77146e41bcf9fe1aba8890ff3fe/rts/Lua/LuaVFSDownload.cpp#L29-L145) to trim downloads according to streaming, size and age settings. For a map that downloads but disappears, check archive discovery and retention as well as the transfer itself.
+
+### Follow a missing game version
+
+Since 202612.12.1, [the helper](https://github.com/Neo-K-Labs/Zero-K-Infrastructure/blob/5231e6c9ef5f511c7c5c08a1bf1fcbbb40f06a0b/Shared/PlasmaDownloader/Packages/PackageDownload.cs) can fetch a complete Zero-K game archive from ZkLib. Rapid still chooses the exact package and resolves its dependencies. [The mirror installer](https://github.com/Neo-K-Labs/Zero-K-Infrastructure/blob/5231e6c9ef5f511c7c5c08a1bf1fcbbb40f06a0b/Shared/PlasmaDownloader/Packages/GameMirror.cs) matches the package hash, checks the download’s SHA-256 and verifies the extracted files against the Rapid manifest before making the archive available. The mirror checksum checks the transfer; it is not an upstream signature.
+
+If the mirror is off, misses the package or fails validation, the helper continues through Rapid. It also prefers Rapid when at least 25% of the game data is already cached. Downloads that explicitly require tag-named output stay on Rapid.
 
 ## From OpenGL to the display
 

@@ -75,7 +75,7 @@ UV_CACHE_DIR="$PWD/build/uv-cache" uv run --no-project --python python3 \
 
 The appcast tests need Sparkle’s cached `sign_update` and use disposable keys. The local release tests exercise preflight and draft logic without publishing.
 
-The reporting tests also depend on the Chobby pin. On [stable 202611.30.4](Development-Setup#which-versions-am-i-building), the lobby widget requests an engine screenshot. On the main revision shown there, it captures the lobby after Chili draws, using `gl.SaveImage` in `DrawScreen`. Running the revised Lua test against the old checkout can give a misleading failure.
+The reporting tests also depend on the Chobby pin. In [202611.30.4](https://github.com/Neo-K-Labs/ZkMacOS/releases/tag/202611.30.4), the lobby widget requests an engine screenshot. Since 202612.12.1, it captures the lobby after Chili draws, using `gl.SaveImage` in `DrawScreen`. Running the revised Lua test against the old checkout can give a misleading failure.
 
 ### Launcher and updater
 

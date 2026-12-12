@@ -92,7 +92,7 @@ adds no separate world color-grading or bloom pass. Change sharing in the launch
 
 ## Automated checks
 
-Run from the central checkout after a [full app build](Development-Build-and-Test#build-a-local-app) with the matching sources and a real GPU. The sharing probe needs Mesa headers from the work directory. The commands use main’s `mesa-26.3.0`. On [stable 202611.30.4](Development-Setup#which-versions-am-i-building), substitute `build/mesa-work/mesa-26.3.0-rc1/include`. A restored library cache alone may lack the extracted headers.
+Run from the central checkout after a [full app build](Development-Build-and-Test#build-a-local-app) with the matching sources and a real GPU. The sharing probe needs Mesa headers from the work directory. The commands use main’s `mesa-26.3.0`. If you’re building [202611.30.4](https://github.com/Neo-K-Labs/ZkMacOS/releases/tag/202611.30.4), substitute `build/mesa-work/mesa-26.3.0-rc1/include`. A restored library cache alone may lack the extracted headers.
 
 ### Scaler and settings
 

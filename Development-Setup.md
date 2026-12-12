@@ -64,13 +64,13 @@ The central repository ignores these independent checkouts. A fresh clone checks
 
 ## Which versions am I building?
 
-| Component | [Stable 202611.30.4 · 194b465](https://github.com/Neo-K-Labs/ZkMacOS/blob/202611.30.4/sources.lock.json) | [Main snapshot · 071f78d](https://github.com/Neo-K-Labs/ZkMacOS/blob/071f78da60b708f7636a6f694a3ecac47145125d/sources.lock.json) |
+| Component | [Stable 202612.12.1 · ac16b35](https://github.com/Neo-K-Labs/ZkMacOS/blob/202612.12.1/sources.lock.json) | [Main snapshot · 4952418](https://github.com/Neo-K-Labs/ZkMacOS/blob/4952418750737f021f0887bb44e11bd2d1516cc8/sources.lock.json) |
 | --- | --- | --- |
-| Recoil sync version and fork commit | `2026.07.04` · `a4fcc7f` | `2026.11.08` · `4a8a862` |
-| Supported game and Chobby fork commit | `Zero-K v1.14.10.3` · `c0e7821` | `Zero-K v1.14.12.5` · `8e06343` |
-| CircuitAI gitlink | `2c45bb6` | `42820ed` |
-| Infrastructure | `d8c8e6f` | `d8c8e6f` |
-| Mesa | `26.3.0-rc1` | `26.3.0` |
+| Recoil sync version and fork commit | `2026.11.08` · `4a8a862` | Same |
+| Supported game and Chobby fork commit | `Zero-K v1.14.12.5` · `8e06343` | Same |
+| CircuitAI gitlink | `42820ed` | Same |
+| Infrastructure | `5231e6c` | Same |
+| Mesa | `26.3.0` | Same |
 
 The supported game version describes what the build expects. Players download the game separately. These pins alone can’t tell you the [current lobby requirements](Development-Engine-Updates#how-the-launcher-checks-compatibility).
 
