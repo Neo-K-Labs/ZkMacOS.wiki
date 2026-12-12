@@ -1,18 +1,15 @@
-Use an **Apple Silicon Mac running macOS 26 or newer**. The renderer requires Metal 4. Building also needs Apple’s compiler/SDK tools, Homebrew, Git, Mono MSBuild, the .NET SDK, and the native dependencies listed in the [Brewfile](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/Brewfile).
-
-The resulting app is self-contained. Mono, Rosetta, Homebrew and a separately installed .NET runtime are build-time requirements, not player requirements.
+Build on an **Apple Silicon Mac with macOS 26 or newer**. KosmicKrisp needs Metal 4. If you only want to play, [install the app](Installation) and skip this toolchain.
 
 ## Install the tooling
 
-1. Install Xcode or Apple’s command-line tools with a macOS 26-or-newer SDK. Open Xcode once if you use it and complete its setup. `xcode-select --install` installs command-line tools when they are absent.
-2. Install [Homebrew](https://brew.sh/) using its official instructions.
-3. Install Rosetta for the legacy Mono build toolchain:
+1. Install Xcode with a macOS 26 or newer SDK. Open it once to finish setup. `xcode-select --install` supplies missing command-line tools, but packaging also calls Xcode’s `actool`.
+2. Install [Homebrew](https://brew.sh/). For the legacy Mono build step, install Rosetta if it’s missing. This command accepts Apple’s license, so review the terms first.
 
    ```sh
    softwareupdate --install-rosetta --agree-to-license
    ```
 
-4. Clone the build repository and install its dependencies:
+3. Clone the [build repository](https://github.com/Neo-K-Labs/ZkMacOS) and install its [Brewfile](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/Brewfile).
 
    ```sh
    git clone https://github.com/Neo-K-Labs/ZkMacOS.git
@@ -21,47 +18,71 @@ The resulting app is self-contained. Mono, Rosetta, Homebrew and a separately in
    export PATH="/Library/Frameworks/Mono.framework/Commands:$PATH"
    ```
 
-Keep that Mono commands directory on your development shell’s PATH if `msbuild` is otherwise unavailable. The build script explicitly uses Homebrew’s `pkg-config`, avoiding Mono’s unrelated copy.
+4. Check the tools from the repository root so `dotnet` reads [global.json](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/global.json).
 
-The helper SDK is selected by [global.json](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/global.json), currently .NET **10.0.403** with latest-patch roll-forward. Check `dotnet --list-sdks` if the selected SDK is missing; install the matching .NET 10 SDK rather than editing the project to whatever SDK happens to be installed. The engine uses GCC 16; Metal/Swift integration uses Apple’s toolchain.
+   ```sh
+   xcrun --show-sdk-version
+   xcrun --find actool
+   xcrun --find swiftc
+   dotnet --list-sdks
+   dotnet --version
+   msbuild -version
+   brew --prefix gcc
+   "$(brew --prefix gcc)/bin/g++-16" --version
+   uv --version
+   gh --version
+   ```
 
-Useful checks from the repository root:
-
-```sh
-xcrun --show-sdk-version
-dotnet --version
-msbuild -version
-brew --prefix gcc
-uv --version
-gh --version
-```
+| If this fails | Why the build needs it |
+| --- | --- |
+| SDK, Swift or `actool` | Check the active developer directory with `xcode-select -p`. Apple’s tools compile the launcher, graphics bridge and asset catalog. |
+| `g++-16` | The engine configuration asks specifically for Homebrew GCC 16 and G++ 16. Check both executables under the formula prefix. |
+| `msbuild` | Mono builds the legacy managed client before the ARM64 publish step. Keep the exported path in your development shell. Use Homebrew’s `pkg-config` for native libraries. |
+| `dotnet --version` | The SDK selection starts at 10.0.403 with `latestPatch` in that feature band. Install a matching SDK if Homebrew supplied a different band. The published helper brings its own runtime. |
+| `uv` or `gh` | Python build scripts run through uv. GitHub CLI authentication is needed for the [release workflow](Development-Releases). |
 
 ## Fetch the component repositories
 
-The build fetches them automatically. To prepare them without building:
+The [build](Development-Build-and-Test) runs both steps automatically. To inspect the code or run settings tests first, use
 
 ```sh
 UV_CACHE_DIR="$PWD/build/uv-cache" uv run --no-project --python python3 python scripts/fetch-sources.py
 UV_CACHE_DIR="$PWD/build/uv-cache" uv run --no-project --python python3 python scripts/fetch-assets.py
 ```
 
-| Location | Repository / maintained branch | Responsibility |
+| Checkout | Where to make a change | Maintained branch at the main revision below |
 | --- | --- | --- |
-| This repository | [ZkMacOS](https://github.com/Neo-K-Labs/ZkMacOS), `main` | Native bootstrap, defaults, tests, build/release tooling and packaging |
-| `external/recoil` | [RecoilEngine](https://github.com/Neo-K-Labs/RecoilEngine), branch from `sources.lock.json` | Engine, input, rendering and native application-menu integration |
-| `external/chobby` | [Chobby](https://github.com/Neo-K-Labs/Chobby), `macos-port` | Lobby, macOS settings and bundled game widgets |
-| `external/infrastructure` | [Zero-K-Infrastructure](https://github.com/smallketchup82/Zero-K-Infrastructure), `macos-port` | ARM64 Steam helper |
-| `external/recoil/AI/Skirmish/CircuitAI` | [CircuitAI](https://github.com/smallketchup82/CircuitAI), `codex/macos-arm64` | AI and its Apple ARM64/AngelScript support |
+| [ZkMacOS](https://github.com/Neo-K-Labs/ZkMacOS) | Swift launcher in `app/Launcher/ZkMacOS`, bootstrap, defaults, packaging, audits and tests | `main` |
+| [RecoilEngine](https://github.com/Neo-K-Labs/RecoilEngine) in `external/recoil` | Simulation, native menus, input, rendering and window behavior | `macos/2026.11.08` |
+| [Chobby](https://github.com/Neo-K-Labs/Chobby) in `external/chobby` | Lobby in `LuaMenu` and bundled game widgets in `macos/game-data/LuaUI/Widgets` | `macos-port` |
+| [Zero-K-Infrastructure](https://github.com/Neo-K-Labs/Zero-K-Infrastructure) in `external/infrastructure` | ARM64 helper, Steam integration and downloads | `macos-port` |
+| [CircuitAI](https://github.com/Neo-K-Labs/CircuitAI) in `external/recoil/AI/Skirmish/CircuitAI` | AI and ARM64 AngelScript support | `codex/macos-arm64` |
 
-[sources.lock.json](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/sources.lock.json) pins exact fork commits. CircuitAI is pinned by the engine’s `.gitmodules` URL and gitlink. [assets.lock.json](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/assets.lock.json) pins external archives and checksums. Engine/lobby/AI changes are committed in the forks, not applied as a central patch stack. Only the Mesa and create-dmg dependency patches remain here.
+The central repository ignores these independent checkouts. A fresh clone checks out the recorded revision, often in detached HEAD state. [Create a branch before editing](Contributing#develop-and-verify). Fetching again preserves the existing top-level checkout, warns about a different revision and runs recursive submodule sync and update. Check for work inside submodules first.
 
-A fresh checkout may be detached at its pinned commit. Create a branch before editing. Source preparation preserves existing developer changes and warns if a local revision differs; release preflight requires clean checkouts at the pins, including recursive submodules.
+## Which versions am I building?
 
-For tag merges in a freshly cloned engine fork, add its upstream remote if it does not already exist:
+| Component | [Stable 202611.30.4 · 194b465](https://github.com/Neo-K-Labs/ZkMacOS/blob/202611.30.4/sources.lock.json) | [Unreleased main · 9eb5229](https://github.com/Neo-K-Labs/ZkMacOS/blob/9eb5229d008dd01a45f18f4f28c8df812f39edfd/sources.lock.json) |
+| --- | --- | --- |
+| Recoil sync version and fork commit | `2026.07.04` · `a4fcc7f` | `2026.11.08` · `4a8a862` |
+| Supported game and Chobby fork commit | `Zero-K v1.14.10.3` · `c0e7821` | `Zero-K v1.14.12.5` · `8e06343` |
+| CircuitAI gitlink | `2c45bb6` | `42820ed` |
+| Infrastructure | `d8c8e6f` | `d8c8e6f` |
+| Mesa | `26.3.0-rc1` | `26.3.0` |
+
+The supported game version describes what the build expects. Players download the game separately. These pins alone can’t tell you the [current lobby requirements](Development-Engine-Updates#how-the-launcher-checks-compatibility).
+
+[`sources.lock.json`](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/sources.lock.json) selects full commits. Branch names tell contributors where work belongs. Recoil’s `.gitmodules` sets the CircuitAI URL and its gitlink selects the commit. [`assets.lock.json`](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/assets.lock.json) records archives, checksums and the Mesa patch. Both snapshots use libclc 22.1.8.3, Steamworks.NET 2025.164.1 and Sparkle 2.10.1.
+
+To check what you actually have, compare these results with your checkout’s lock file. The release preflight also requires clean files and matching, initialized submodules by the end of the build.
 
 ```sh
-git -C external/recoil remote -v
-git -C external/recoil remote add upstream https://github.com/beyond-all-reason/RecoilEngine.git
+git rev-parse HEAD
+for component in recoil chobby infrastructure; do
+  git -C "external/$component" rev-parse HEAD
+  git -C "external/$component" status --short
+done
+git -C external/recoil submodule status --recursive
 ```
 
-Do not add a duplicate if `upstream` is already configured. Continue to [Building and Testing](Development-Build-and-Test), [Contributing](Contributing), or [Engine Updates](Development-Engine-Updates).
+For a release-tag merge, see [engine updates](Development-Engine-Updates). For everyday changes, continue to [build and test](Development-Build-and-Test).

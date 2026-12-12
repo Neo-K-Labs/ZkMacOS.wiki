@@ -1,44 +1,51 @@
+In a released app, **automatic crash reports start on**. Automatic error reports and all optional attachments start off. ZkMacOS uses Sentry for technical reports to fix bugs and crashes. It doesn’t collect routine usage analytics.
+
 ## Reporting controls
 
-Open **Settings → Telemetry** in the graphical launcher. **Automatically report crashes** starts on; **Automatically report errors**, all attachment switches and **Completely disable telemetry** start off. Existing saved choices are preserved. Telemetry is used only to fix bugs and crashes. Sentry uploads are available only in builds produced by the release pipeline. Ordinary local builds never send Sentry reports or show crash-report prompts; their **Report a Bug…** button can still open GitHub with build details.
+Open **Settings → Telemetry** in the Mac launcher. The game and launcher share these preferences. Updates keep your choices.
 
-| Setting | Behavior |
+| If you want to… | What to change |
 | --- | --- |
-| Automatically report crashes | Sends qualifying macOS-port crashes without asking |
-| Automatically report errors | Independently sends recognized macOS-port errors |
-| Completely disable telemetry | Requires a full app restart, including when turning it off. Forces both automatic options off, suppresses crash prompts and prevents all Sentry requests |
+| Review crashes before sending | Turn off **Automatically report crashes**. For a qualifying crash, choose **Review Report** or **Don’t Send**. macOS may write the report late, so you might see the prompt next launch. |
+| Send recognized errors even if the game keeps running | Turn on **Automatically report errors**. This is independent of the crash setting. |
+| Stop all Sentry requests and crash prompts | Quit the game, enable **Completely disable telemetry** under **Privacy**, then fully quit and reopen the app. You can still report on GitHub yourself. |
 
-With automatic crash reporting off, a qualifying crash offers a review dialog before sending. You can decline. Apple sometimes writes the crash report after the app exits, so the offer may appear on the next launch. Turning the master switch off does not restore automatic reporting.
+**Completely disable telemetry** starts off. While on, it blocks both kinds of automatic report and manual Sentry uploads. It doesn’t erase your other choices. When turning it off, quit the game first, review the automatic switches and attachments again, then restart the app. [Resetting Telemetry](User-Data#clear-downloads-or-reset-settings) restores the release defaults, including automatic crash reporting.
+
+Ordinary development builds save preferences locally and never send reports to Sentry or prompt about crashes. These settings don’t control game connections, downloads, update checks or what you post on GitHub.
 
 ## Optional attachments
 
-Each attachment switch is independent and off by default. These saved choices apply to automatic reports. Manual bug and crash reports start with the same choices, but changing a manual report does **not** change the saved settings.
+Each switch under **Optional Game Attachments** starts off. Automatic reports use your saved choices without another review. Manual reports and crash prompts start with those choices. A change for one report doesn’t change your defaults. Launcher crashes exclude game attachments.
 
-| Attachment | What it includes |
+| Switch | What it can add |
 | --- | --- |
-| Replay and game timestamp | The replay identified by the affected game, if it exists, with last-observed frame/game time in the event. Recoil normally saves replay contents at game exit; a hard crash may leave no replay |
-| Full logs | Complete available `infolog.txt`, `log/launcher.log`, and `log/engine-launch.log` snapshots, without truncating them |
-| Engine screenshot | For live error/manual reports, requests the engine's screenshot command. For crashes, can include an existing screenshot from the same match; a fresh image cannot be captured after the process dies. Capture time is recorded |
-| Configuration data | Sanitized springsettings and lobby preference exports. Credential, account, user, chat, path and similar sensitive keys are removed; this is not the raw lobby file containing saved account state |
+| **Include replay and game timestamp** | Match details and the corresponding replay if available. The engine normally finishes saving at game exit, so a hard crash can leave no replay. |
+| **Include full logs** | Complete available snapshots of `infolog.txt`, `log/launcher.log` and `log/engine-launch.log`. Oversized logs are omitted instead of truncated. |
+| **Include screenshot** | A request for a current engine screenshot for a live report. After a crash only an existing image in the relevant time window can be used. Check the capture time. |
+| **Include configuration data** | Filtered engine settings and lobby preferences. The export removes sensitive keys such as account, credential, user, chat and path fields. It doesn’t attach the raw saved login file. |
 
-Logs, screenshots and replays can reveal player names, chat and game activity. They are not anonymous. Inspect optional files before sending them manually. Automatic uploads use the saved consent switches without another review.
+**Files can reveal names, chat, map markings and game activity.** Filtering doesn’t guarantee anonymity. Inspect files before sending manually. Leave a switch off if you wouldn’t want that file sent automatically.
 
-Files are limited to 20 MB each and 50 MB total per report. Missing, oversized and uncorrelated files are listed as unavailable/omitted. The reporter does not substitute an unrelated replay or screenshot. Screenshot capture can fail while the engine is busy or unavailable. Previous-launch logs are snapshotted before the new process overwrites them; historical files that are already gone cannot be recovered.
+Limits are 20 MB per file and 50 MB total. Missing, oversized or unmatched files can be omitted. The launcher snapshots available previous-run logs before they’re overwritten. It can’t recover a missing file or take a fresh screenshot after a crash. A busy game can miss a capture request.
 
 ## Report a bug manually
 
-Choose **Report a Bug…**, adjust the attachment checkboxes for this report, and review the exact filenames and sizes. **Inspect Files…** opens a temporary local folder for inspection; edits there do not alter the prepared upload. Cancel to change your selection. After uploading, the app opens GitHub's new-issue form with environment information and the confirmed Sentry event ID. Fill in **Description** and **Steps to reproduce**, then submit the issue yourself.
+1. Click **Settings → Telemetry → Report a Bug…**. To skip Sentry, choose **Open GitHub Only** and go to step 4. That’s also the route available in development builds or with telemetry disabled.
+2. Choose files for this report and select **Review Upload & Open Issue**. Check the filenames, sizes and omissions. **Inspect Files…** opens temporary copies. Editing those copies won’t change the prepared upload. Cancel and start again to change your selection.
+3. Choose **Upload** if you agree. The app opens GitHub and tries to prefill build information and, on success, the Sentry event ID. If the upload fails or hits a limit, treat delivery as unconfirmed.
+4. Check the public issue before submitting. Fill in [your environment, description and steps](Reporting-Bugs#what-to-include). Use the linked outline if GitHub doesn’t show the expected form. You submit the issue yourself.
 
-You can choose **Open GitHub Only** without a Sentry upload. When telemetry is disabled or the app is a development build, this is the available reporting route. A failed or rate-limited upload is shown as unconfirmed, rather than claiming files were received.
-
-The GitHub form starts with **Environment**, followed by **Description**, **Steps to reproduce**, **Screenshots & Files**, and optional **Workarounds and comparisons**. Environment, description and reproduction details are required by the normal GitHub form. Sentry attachments remain private to the maintainer's Sentry project; anything you add directly to a public GitHub issue is public.
+Uploading sends files to the maintainer’s private Sentry project even if you never submit the issue. Opening GitHub can pass details in the form URL. Anything you post or attach directly to a public issue is public.
 
 ## Data and attribution
 
-The technical event includes macOS, app and engine versions; bundled app, engine, lobby and infrastructure commits; and available match context: game ID, map, game/mod name and version, last-observed frame and game seconds. The game ID identifies a match, not a machine, but may let someone correlate the report with public match/player information. Game context is written locally about once per second and matched to the incident; absent or stale context is omitted. An error's logged frame is also included when available. Last-observed game time is an estimate, not a claim of the exact faulting instruction's game frame.
+A technical event can include the macOS version, architecture, app and engine versions, source revisions for the app, engine, lobby and helper, the detected game version, time and technical crash or error details. Some stack frames may lack function names. The base event excludes your account name, email, a persistent machine identifier, raw Apple crash report, chat and full logs.
 
-The base event sends no account name, email, persistent machine identifier, raw Apple report, chat or full log. Selected attachments are the explicit exception. Events use an anonymized IP value to prevent Sentry's automatic location enrichment; Sentry still receives the network connection's IP address. There is no promise of complete anonymity, particularly with attachments or a public GitHub issue.
+With replay and timestamp selected, the reporter can include the game ID, map, game or mod name and version, last observed frame and estimated game time. A game ID can link the match to public player information. While telemetry is enabled, the game writes local context about once a second. The launcher checks that the match started before the incident and the observation is within 15 seconds of it. The estimate can differ from the frame that failed. A recognized error’s logged frame may also be included.
 
-Automatic attribution is conservative: the first relevant crash frame must implicate identifiable macOS bridge code, the launcher or bundled translation libraries. General engine/gameplay/network errors and unrelated upstream Lua errors are excluded. Expected fallbacks such as unsupported HDR are excluded. This is a heuristic, not a statistically measured confidence percentage. A manually submitted bug is an explicit user report and need not pass the automatic classifier.
+The event uses `0.0.0.0` to prevent automatic location enrichment. **Sentry still receives the connection’s IP address.** Optional files and public issue details can identify you.
 
-Uploads are deduplicated and limited to ten attempts per day. Old crash reports are limited to seven days. Some frames may remain unsymbolicated. Reporting requires the launcher to remain running or the app to be reopened. See [Reporting Bugs](Reporting-Bugs) for reports with reproduction steps.
+The launcher looks for the first relevant crash frame pointing to identifiable Mac bridge code, the launcher or bundled graphics libraries. It recognizes specific launcher, graphics and Mac widget errors. General gameplay, engine and network errors, unrelated Lua failures and expected fallbacks such as unsupported HDR are outside that filter. Classification can miss problems or misattribute them. Manual submissions don’t need to pass it.
+
+The launcher needs to stay open or run again to process reports. It ignores crash reports older than seven days, filters duplicates and allows up to ten upload attempts per day, including failed attempts. **A bug can still occur without a report.** [Tell us what happened](Reporting-Bugs) even if you never saw a prompt.

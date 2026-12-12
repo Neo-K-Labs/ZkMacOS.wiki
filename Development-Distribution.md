@@ -1,81 +1,48 @@
-The output is `dist/Zero-K.app`, for Apple Silicon Macs running macOS 26 or
-newer. KosmicKrisp uses Metal 4. The app bundles its ARM64 engine, native Steam
-helper, .NET runtime, graphics libraries, fonts, AI and lobby resources. End
-users do not need Mono, .NET or Rosetta installed. Homebrew is needed only for
-the cask installation method.
+The player download contains **one self-contained `Zero-K.app`** for Apple Silicon and macOS 26 or newer. To test the installer layout, build a DMG locally. For a signed update feed or a GitHub release, use [the release procedure](Development-Releases).
 
-Maps and the Zero-K game are downloaded into Application Support as needed.
-Steam sign-in requires the ordinary Steam client to be installed and running;
-ordinary Zero-K account/offline play does not require Steam. No Steam account
-or client installation is copied into the application.
+## Inspect the app
 
-Published DMGs can be installed manually or through this repository's Homebrew
-tap. Publishing a non-prerelease GitHub release with the DMG and its checksum
-triggers `.github/workflows/update-homebrew.yml`, which verifies the download
-and commits a versioned cask. See [Installation](Installation) and [Updating and Uninstalling](Updating-and-Uninstalling). Homebrew upgrades replace the app and preserve
-Application Support. Sparkle provides in-app updates for both installation
-methods. The generated cask declares `auto_updates true`; Homebrew retains its
-own receipt and an explicit upgrade may reinstall an already self-updated app.
-Do not run Homebrew upgrades during a game or an active Sparkle installation.
+After [building and auditing](Development-Build-and-Test), inspect `dist/Zero-K.app/Contents/`.
 
-Sparkle reads the signed `appcast.xml` from the latest GitHub release and
-fetches its DMG using an exact versioned release URL. Both are release assets;
-no independent feed hosting is needed. The release workflow requires the
-`SPARKLE_PUBLIC_ED_KEY` repository variable and `SPARKLE_PRIVATE_ED_KEY` secret;
-see [Creating a Release](Development-Releases) for key handling and backup. The app verifies feed and archive
-signatures before extraction. It defers installation/relaunch until its helper
-and engine processes exit. Users can check manually or disable automatic checks
-from **Settings → General → Updates** in the graphical launcher. If your installed version does not have the updater, install a current DMG or upgrade through Homebrew once.
+| Location | What belongs there |
+| --- | --- |
+| `MacOS/` | Native launcher `Zero-K` and ARM64 engine `spring` |
+| `Resources/client/` | `Zero-K-Helper`, the self-contained .NET publish and Steam API library |
+| `Resources/data/` and `Resources/defaults/` | Bundled lobby and widget resources, AI, clean defaults to seed missing player files |
+| `Frameworks/` | Relocated native dependencies and the intact Sparkle framework |
+| `Resources/licenses/` | [Original and third-party notices](Licensing-and-Credits) |
+| `Resources/` | `sources.lock.json`, `assets.lock.json`, `port-build.json`, `client-build.json` and `native-dependencies.json` |
 
-Local builds without a public key leave updating disabled. The Sparkle
-framework is copied intact, including its universal binaries, symlinks and
-upstream signatures. It is not thinned or relocated with engine dependencies.
-The enclosing app remains ad-hoc signed without Hardened Runtime Library
-Validation; Sparkle signing does not change initial Gatekeeper approval.
+The app supplies fonts and its Metal 4 graphics stack. Players don’t need Mono, an installed .NET runtime, Rosetta or a developer machine. Homebrew is optional. Steam login uses the separately installed Mac Steam client. Account and offline play don’t require Steam.
 
-The preferred release path is [local preparation](Development-Releases). For the optional GitHub Actions build, run **Actions → Build and publish macOS release → Run
-workflow** on `main`. It allocates the next Toronto-date CalVer tag, builds and
-audits the app, publishes the completed artifacts, and calls the cask workflow
-directly. It caches dependencies and compiler results between runs. The
-workflow's own release event does not trigger another run with `GITHUB_TOKEN`.
-See [Creating a Release](Development-Releases) for version allocation and attached metadata.
+Keep personal settings, downloaded game content, maps, credentials, logs, worktrees and caches outside the bundle. The launcher seeds missing defaults into [Application Support](User-Data), preserving saved choices. Test both a fresh profile and an upgrade.
 
-The owner intentionally distributes without Developer ID or notarization.
-Build scripts apply only ad-hoc signatures after relocating native code.
-These require no certificate and do not establish an Apple-verified publisher.
+## Create and inspect the disk image
 
-For a downloaded copy you trust, macOS may require approval under **System
-Settings → Privacy & Security → Open Anyway** after the first launch attempt.
-Alternatively, for that specific trusted copy only:
+Start with a complete `dist/Zero-K.app`. Choose one command. Both audit the app and generate installer artwork with `app/dmg-background.swift`. Neither recompiles the engine.
 
 ```sh
-xattr -dr com.apple.quarantine "/Applications/Zero-K.app"
+./scripts/build-dmg.sh
 ```
 
-Do not disable Gatekeeper globally. The build does not change security settings.
+The interactive path needs a logged-in desktop and Finder automation permission. It applies `patches/create-dmg-finder-timing.patch` to a temporary copy of create-dmg (tested with 1.3.0). This lets Finder finish saving the view on macOS 27 without changing the installed tool.
 
-Create a disk image with `./scripts/build-dmg.sh` after building the app. It
-uses `create-dmg` to arrange `Zero-K.app` and an Applications shortcut with an
-install arrow. `app/dmg-background.swift` generates the Retina background.
-Building the image requires a logged-in desktop session and Finder automation
-permission when prompted for the normal interactive build. With `CI=true`,
-the script uses pinned `dmgbuild` 1.6.7 to write the same layout metadata
-without Finder automation. This does not rebuild the engine. The interactive build applies
-`patches/create-dmg-finder-timing.patch` to a temporary copy of the tool
-(tested with create-dmg 1.3.0) so Finder finishes applying the view and saves
-it without reopening into tab defaults on macOS 27. The installed Homebrew
-tool is unchanged.
+```sh
+CI=true ./scripts/build-dmg.sh
+```
 
-Fresh profiles start with windowed lobby and game, Retina text and UI, Low
-graphics, three-finger tilt disabled, and cursor locking disabled. Saved user
-preferences take precedence; updating the app does not reset them.
+The unattended path uses `dmgbuild==1.6.7` and `app/dmg-settings.py` to write the layout without Finder. It replaces the existing DMG. Both paths produce `dist/Zero-K-macOS-arm64.dmg` and its `.sha256` file.
 
-The read-only DMG contains the audited app and installer artwork, without
-Application Support, source worktrees, logs or developer caches. Do not
-copy personal data into the app before sharing it. The same app should work
-after being renamed or moved.
+```sh
+(cd dist && shasum -a 256 -c Zero-K-macOS-arm64.dmg.sha256)
+```
 
-A local relocation/dependency audit is not a substitute for testing on another
-Mac. Record the OS and hardware used for validation, and keep known limitations
-explicit. Publish the matching fork revisions, build scripts, dependency pins
-and third-party notices with a public binary release.
+Expect `OK`, then mount the image read-only and inspect the app, Applications shortcut and install arrow. Test copying, ejecting, launching and moving or renaming the copy. Run [relocation and hardware checks](Development-Validation). Record the hardware and OS. A local audit can’t show that a downloaded copy will launch on another Mac.
+
+## Signing and updates
+
+Packaging relocates native code and applies ad-hoc signatures. It leaves Sparkle’s universal binaries, symlinks and upstream signatures intact. The enclosing app has no Developer ID, notarization or Hardened Runtime Library Validation. The build doesn’t change security settings. See [approval for a trusted copy](Installation#approve-the-downloaded-app-in-macos).
+
+Sparkle uses an independent [Ed25519 key](Development-Releases#signing-configuration). With the public key configured, the app requires a signed `appcast.xml` from the latest GitHub release and verifies the update before extraction. The feed points at versioned assets, so it needs no separate host. It can offer a delta and fall back to the full DMG. Installation and relaunch wait for the helper and engine to exit.
+
+Both [manual and Homebrew installations](Installation) get this updater. See [updating](Updating-and-Uninstalling) for preferences, timing and Homebrew receipts. [Publishing the cask](Development-Releases#homebrew-publication) is a separate step from uploading the app. Publish matching sources, patches, dependency records, instructions and notices with each public build. Pinned inputs don’t guarantee byte-identical disk images.

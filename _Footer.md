@@ -1,3 +1,3 @@
-[ZkMacOS source](https://github.com/Neo-K-Labs/ZkMacOS) · [Download the DMG](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest) · [Report a bug](Reporting-Bugs) · [Get help](Getting-Help)
+[Home](Home) · [Download](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest) · [Get help](Getting-Help) · [Report a ZkMacOS bug](Reporting-Bugs) · [Source](https://github.com/Neo-K-Labs/ZkMacOS)
 
-Unofficial, experimental Zero-K client. These guides describe the current source; older releases may differ.
+ZkMacOS is an unofficial, experimental client. [Check which versions these guides cover](Development-Setup#which-versions-am-i-building).

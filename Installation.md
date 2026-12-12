@@ -1,60 +1,49 @@
-Install the prebuilt app unless you want to work on the port itself. For source builds, use [Environment Setup](Development-Setup).
+Download **[Zero-K-macOS-arm64.dmg](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest)** to play. If you already use Homebrew, you can [install the same app through the cask](#optional-homebrew-installation).
 
 ## Requirements
 
-- An **Apple Silicon Mac**; Intel Macs are not supported by these builds.
-- **macOS 26 or newer**, because the current renderer requires Metal 4.
-- Internet access to download the Zero-K game and maps, and for online play.
-- Steam installed and running **only if you want Steam login**.
+Check **Apple menu → About This Mac**. Look for an Apple chip and **macOS 26 or newer**. The graphics driver needs Metal 4. These builds won’t run on Intel Macs.
 
-You do not need developer tools, Mono, .NET, Wine, or Rosetta to run a prebuilt
-app. Homebrew is needed only for the optional Homebrew method below.
+You’ll need internet access for the launcher’s version check, game and map downloads, and online play. Steam is optional. The app runs without developer tools, Mono, .NET installed separately, Wine or Rosetta. To compile it yourself, start with [development setup](Development-Setup).
 
 ## Download the DMG and install the app
 
-1. Open the [latest ZkMacOS release](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest)
-   and download `Zero-K-macOS-arm64.dmg` and (optionally) its `.sha256` checksum file.
-2. Open the DMG and drag **Zero-K** onto **Applications** using the arrow.
-3. Eject the disk image and open **Zero-K.app** from Applications.
-4. Approve the app in macOS if needed. Choose **Play** in the launcher, then sign in or choose offline play in the Zero-K lobby.
-   The lobby downloads the game and required maps as needed; these are not
-   included in the DMG.
+1. Under **Assets** on the [latest release](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest), download `Zero-K-macOS-arm64.dmg`. Skip the source archives, `.delta` and `appcast.xml`.
+2. If you want to check the download, save `Zero-K-macOS-arm64.dmg.sha256` beside it. In Terminal, from that folder, run
 
-(Optional) Place the checksum file beside the DMG and verify it in Terminal from that
-directory:
+   ```sh
+   shasum -a 256 -c Zero-K-macOS-arm64.dmg.sha256
+   ```
 
-```sh
-shasum -a 256 -c Zero-K-macOS-arm64.dmg.sha256
-```
-
-The release download is a DMG containing `Zero-K.app`. Install that app into Applications; do not run it from the mounted disk image. The repository’s Source code ZIP/tarball assets are for development.
+   Expect `Zero-K-macOS-arm64.dmg: OK`. If it fails, stop and download both files from the same release again. A match checks the file against the published checksum. It doesn’t verify the publisher.
+3. Open the DMG and drag **Zero-K** onto **Applications**. Wait for the copy to finish.
+4. Eject the disk image. Open **Zero-K** from Applications. If the launcher appears, continue to [first launch](#first-launch).
 
 ## Approve the downloaded app in macOS
 
-The app is **not Developer ID signed or notarized**. Its ad-hoc signatures do
-not identify an Apple-verified publisher, so downloaded copies may be blocked.
-Only approve a copy whose source you trust.
+ZkMacOS is ad-hoc signed. It has no Apple Developer ID signature or notarization. **Only make an exception if you trust this download.** Stop if macOS reports malware or damage, the checksum fails, or you’re unsure where the app came from.
 
-After attempting to open it, use **System Settings → Privacy & Security →
-Open Anyway** if available. Alternatively, remove quarantine from that specific
-trusted copy:
+If macOS can’t verify the developer, try opening your installed copy once. Go to **System Settings → Privacy & Security**, scroll to **Security**, find Zero-K and choose **Open Anyway** if offered. Confirm the app name and authenticate if asked. The option is temporary. See [Apple’s instructions and risks](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).
+
+For experienced users, the Terminal alternative below removes quarantine recursively from this specific installed copy. Use it only for a trusted copy blocked because the developer can’t be verified. Keep Gatekeeper enabled.
 
 ```sh
 xattr -dr com.apple.quarantine "/Applications/Zero-K.app"
 ```
 
-See [Apple’s app approval instructions](https://support.apple.com/en-us/102445) for more detail.
-
 ## First launch
 
-A startup dialog explains that this client is unofficial and experimental. Choose **I Understand** to continue. Use **Settings → General** in the launcher to choose whether to sign in through Steam and whether to start Steam automatically. If Steam is disabled or unavailable, use a Zero-K account or offline play in the lobby.
+1. The Mac launcher checks versions before opening the lobby. If **Play** stays unavailable, [follow the message you see](Troubleshooting#play-is-unavailable). Offline play is a choice inside the lobby, so it still depends on getting past this check.
+2. Use the **Settings** gear next to **Play** to review [reporting preferences](Telemetry) and [Steam login](Configuration-Game-and-Interface#steam-login) if you like. By default the launcher tries to start Steam if it’s installed.
+3. Click **Play**. Read the warning and choose **I Understand** to continue. ZkMacOS is experimental. The official Zero-K developers don’t endorse or support this client. Send [port bugs to ZkMacOS](Reporting-Bugs). A crash in ranked play can cost you the match or Elo, and you accept that risk.
+4. In the Zero-K lobby, sign in with Steam or a Zero-K account, or choose offline play. Allow time for the lobby to download the game and any maps you need. Those files come separately from the DMG.
+5. Try a skirmish against the AI before playing ranked. Check that you can see the map and menus and [move the camera](Configuration-Trackpad).
 
-Continue to [Configuration](Configuration), [Updating and Uninstalling](Updating-and-Uninstalling), or [Troubleshooting](Troubleshooting).
+The [settings guide](Configuration) explains which options you can adjust mid-game. If you get stuck, [get help from ZkMacOS](Getting-Help).
 
-## Optional: Homebrew installation
+## Optional Homebrew installation
 
-Install [Homebrew](https://brew.sh/) if you do not have it, then add this
-repository as a tap and install the cask:
+If you installed manually, quit Zero-K and move that copy out of Applications first. Keep your [game data](User-Data). Install [Homebrew](https://brew.sh/) and review the [cask](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/Casks/zkmacos.rb) before trusting it. The tap name below keeps its original spelling and points at the Neo-K-Labs repository.
 
 ```sh
 brew tap smallketchup82/zkmacos https://github.com/Neo-K-Labs/ZkMacOS.git
@@ -62,9 +51,4 @@ brew trust --cask smallketchup82/zkmacos/zkmacos
 brew install --cask smallketchup82/zkmacos/zkmacos
 ```
 
-The trust command authorizes this third-party cask specifically. Review this repository before granting trust. If
-your older Homebrew version does not provide `brew trust`, omit that line.
-
-Open **Zero-K.app** from Applications and follow the macOS approval instructions above if needed. If you already installed manually, move the old app out of Applications first so Homebrew can manage its own copy. Keep your Application Support folder.
-
-See [Homebrew tap trust](https://docs.brew.sh/Tap-Trust) for how third-party cask trust works.
+The [trust command](https://docs.brew.sh/Tap-Trust) authorizes just this cask. Omit that line if your Homebrew predates `brew trust`. Open **Zero-K** from Applications, follow [macOS approval](#approve-the-downloaded-app-in-macos) if necessary, then [start the game](#first-launch). See [Homebrew updates](Updating-and-Uninstalling#optional-update-through-homebrew).

@@ -1,74 +1,64 @@
-Zero-K's server chooses the required engine version. The macOS build must use
-that actual upstream release, not report a newer simulation as an older one.
-Use [sources.lock.json](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/sources.lock.json) for the current source baseline. To identify what a published release actually bundles, inspect the lock file at that release’s tag instead.
+Start with the required Zero-K simulation and the [component versions](Development-Setup#which-versions-am-i-building) in the build you’re investigating. A matching version string alone can’t keep two simulations in sync. For an installed app, follow [Play is unavailable](Troubleshooting#play-is-unavailable).
 
-The port lives in the Recoil fork's versioned `macos/<version>` branches. All engine changes
-are ordinary commits there. Lobby changes live in the Chobby fork's `macos-port`
-branch. CircuitAI's Apple ARM64/AngelScript changes live in its own fork, and the
-engine commits the fork URL and exact submodule revision. Source preparation
-does not apply engine, lobby or AI patches.
+## How the launcher checks compatibility
+
+[ZeroKCompatibility.swift](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/app/Launcher/ZkMacOS/ZeroKCompatibility.swift) reads the app’s bundled `sources.lock.json`. Release builds enable the check by default. Ordinary development builds don’t. Set `COMPAT_CHECK=true` in the local launcher environment to exercise it.
+
+| Input | How the launcher uses it |
+| --- | --- |
+| Lobby `Welcome` | Required engine and game versions. It compares these with `recoil.engine_version` and `chobby.supported_game_version`. A failed connection or unusable welcome prevents verification. |
+| Rapid `zk` | A known newer stable game can also flag the game. A missing optional lookup alone doesn’t establish a mismatch. |
+| Rapid `zkmenu` | Checks `chobby.upstream_base` against stable revisions, a comparable Chobby version or GitHub commit ancestry. A confirmed stale base flags Chobby. |
+
+The comparison accepts a version at least as recent as the requirement. It accounts for numeric components, commit distance and hash when present. The launcher can flag more than one component. A game or Chobby mismatch deserves its own investigation before starting an engine merge. Partial HTTP results can’t replace the live lobby response or establish an outage.
 
 ## Merge the next required release tag
 
-Configure the engine’s `upstream` remote as described in [Environment Setup](Development-Setup).
+1. Start with [prepared sources](Development-Setup#fetch-the-component-repositories). Check the checkout, including submodules, for local work. Inspect the remotes.
 
-When Zero-K changes its required version, fetch upstream tags and merge the
-new required tag into the port's history. Keep the previous version branch for
-rebuilding older game-compatible releases. For example, after setting
-`ENGINE_RELEASE` to the new version required by Zero-K:
+   ```sh
+   git -C external/recoil status --short --branch
+   git -C external/recoil remote -v
+   ```
 
-```sh
-cd external/recoil
-: "${ENGINE_RELEASE:?Set ENGINE_RELEASE to the release required by Zero-K}"
-git fetch upstream --tags
-: "${CURRENT_ENGINE_BRANCH:?Set CURRENT_ENGINE_BRANCH from recoil.branch in sources.lock.json}"
-git switch "$CURRENT_ENGINE_BRANCH"
-git switch -c "macos/$ENGINE_RELEASE"
-git merge --no-ff "refs/tags/$ENGINE_RELEASE"
-```
+   If `upstream` is absent, add it once.
 
-Resolve renderer, Lua, input, platform, build-system and submodule conflicts
-in the source files. Preserve the actual new upstream simulation code. Do not
-carry the old engine version string forward just to bypass compatibility checks.
-If the required release has no upstream tag, establish its exact upstream commit
-before merging; do not substitute whichever upstream branch happens to be latest.
+   ```sh
+   git -C external/recoil remote add upstream https://github.com/beyond-all-reason/RecoilEngine.git
+   ```
 
-Inspect the new tag's CircuitAI gitlink and AngelScript version. Merge the newly
-required AI revision into the CircuitAI fork, resolve its ARM64 changes, and
-push that commit before updating the engine's submodule pointer. Keep the
-CircuitAI fork URL in `.gitmodules`; the unrelated BARb submodule is unchanged.
-Upstream fixes may make some port code unnecessary, so review the merge rather
-than blindly retaining every old change.
+2. Set `CURRENT_ENGINE_BRANCH` from your checkout’s `recoil.branch` and `ENGINE_RELEASE` to the **new required upstream tag**. Keep the previous branch for older releases. From the central root, run the merge in a subshell so subsequent build commands still run at the root.
 
-Build the engine, C AI interface and CircuitAI together using the same compiler
-and floating-point settings. Run the bundle audit, a native skirmish with AI,
-all display modes and trackpad checks. Test a multiplayer match against the
-corresponding Windows/Linux release; a reported version alone does not establish
-synchronization.
+   ```sh
+   (
+     set -e
+     cd external/recoil
+     : "${ENGINE_RELEASE:?Set ENGINE_RELEASE to the release required by Zero-K}"
+     : "${CURRENT_ENGINE_BRANCH:?Set CURRENT_ENGINE_BRANCH from recoil.branch in sources.lock.json}"
+     git fetch upstream --tags
+     git rev-parse "refs/tags/$ENGINE_RELEASE^{commit}"
+     git switch "$CURRENT_ENGINE_BRANCH"
+     git switch -c "macos/$ENGINE_RELEASE"
+     git merge --no-ff "refs/tags/$ENGINE_RELEASE"
+   )
+   ```
 
-Commit and push the validated fork branch, then update `sources.lock.json`:
+   If there’s no tag, establish the exact required upstream commit first. Don’t merge a moving branch on a guess. If the starting branch isn’t local, verify which remote branch contains the locked revision before switching.
 
-- `revision`: the exact new fork commit containing the merge and port fixes.
-- `branch`: the maintained `macos/<version>` branch, for developer orientation.
-- `engine_version`: the actual required engine release/sync version.
-- `upstream_tag` and `upstream_base`: the merged tag and its resolved commit.
-
-The build checks out `revision`, not a moving branch or tag. Retaining the
-resolved upstream commit also records the baseline if a tag later changes.
-Reconfigure/rebuild and test a fresh `.app` before distributing it.
+3. Resolve rendering, Lua, input, platform, build and submodule conflicts in the owning fork. Preserve the new upstream simulation and review whether upstream fixes supersede any Mac changes.
+4. Compare the upstream CircuitAI gitlink and AngelScript version. If they changed, merge the required AI revision into the CircuitAI fork, resolve ARM64 changes there and push that commit before recording its gitlink in Recoil. Keep the fork URL in `.gitmodules` and leave the unrelated BARb submodule alone.
 
 ## Source ownership and reproducibility
 
-Chobby and the helper are pinned independently. A central commit records the
-compatible fork commits, plus the exact Steamworks, Mesa, libclc, SDK and .NET
-runtime versions. An app update replaces static resources as a unit and keeps
-Application Support data intact.
+The build passes `engine_version` to CMake as `VERSION_OVERRIDE`. A stale central lock can therefore put an old label on newly compiled code. For local testing, set the candidate pins in your development checkout after committing the merge locally.
 
-Only Mesa GPU sharing and create-dmg Finder compatibility remain as third-party
-patches in this repository. They modify projects outside the engine/lobby forks.
+| Recoil field | Value to record |
+| --- | --- |
+| `revision` | Full fork commit containing the merge and fixes. This selects the source on a fresh checkout. |
+| `branch` | Maintained `macos/<version>` branch for contributors. |
+| `engine_version` | Actual required sync version. |
+| `upstream_tag` and `upstream_base` | Merged tag and its resolved commit so the baseline remains identifiable if the tag moves. |
 
-Source preparation never resets an existing checkout. Developers can edit a
-fork under `external/` and rebuild their tweaks. Release checks require clean
-checkouts at the lock-file revisions and clean, initialized submodules at their
-committed gitlinks. Commit/push source changes in the owning fork before changing
-the central release pins.
+[Reconfigure and build](Development-Build-and-Test#incremental-builds) the engine, C AI interface and CircuitAI together with compatible compiler and floating-point settings. Check the bundle audit, AI skirmish, display modes and trackpad, then [test a full match](Development-Validation) against the corresponding Windows or Linux build. Record any divergence.
+
+Push the validated fork and dependent commits before submitting the central pin update. Confirm independent Chobby and helper pins and the new game baseline. Update test fixtures that name the old game. [Rebuild from clean pins](Development-Releases#build-locally-and-create-a-draft) and check a fresh app. Local development can reuse a different checkout. Release checks require matching clean commits and recursive gitlinks.

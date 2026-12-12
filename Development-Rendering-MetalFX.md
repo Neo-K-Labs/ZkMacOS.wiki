@@ -1,24 +1,33 @@
-For user-facing controls, read [Graphics and Display](Configuration-Graphics). This page retains implementation details, native checks and dated validation results. Historical benchmark numbers are not a promise of performance on another scene or Mac.
+For player controls, see [Graphics and Display](Configuration-Graphics). For a renderer change, start by identifying **which image crosses from GL to Metal**. Upscaling the world, drawing the interface and presenting a finished frame are separate operations. You can test sharing without enabling MetalFX.
 
-OpenAI Codex assisted with the MetalFX bridge, settings integration, packaging
-and validation described here.
+| Question | Start here |
+| --- | --- |
+| Where does the frame go? | [World resolution](#world-resolution-and-scaling) and [texture ownership](#texture-ownership-and-synchronization) |
+| Did the driver fall back? | [Transfer paths](#transfer-paths) and [native probes](#automated-checks) |
+| Is the image correct after resizing? | [Manual validation](#manual-validation) |
+| Are frames smoother? | [Benchmark setup](#performance-comparison), [presentation traces](#presentation-and-pacing-follow-up-2026-10-27) and [DisplayLink samples](#experimental-cametaldisplaylink-2026-10-27) |
+
+In the [pinned Recoil fork](https://github.com/Neo-K-Labs/RecoilEngine/tree/4a8a8621190bc77146e41bcf9fe1aba8890ff3fe/rts/Rendering/GL), follow `MacEGLBridge.cpp` for frame pacing and GL integration, then `MacMetalFX.mm` for the Metal scaler, uploads and presentation. The [HDR path](Development-Rendering-HDR) shares that bridge. OpenAI Codex assisted with implementation, settings, packaging and validation.
+
+## World resolution and scaling
 
 `MacMetalFXSpatial = 1` replaces the world-color bilinear blit in
 `MacRetinaMode = 1` with Apple's `MTLFXSpatialScaler`. The world still renders
 at logical window resolution, normally half the width and height of a Retina
-framebuffer. Depth and stencil retain their existing nearest-neighbor blit;
-UI draws afterward at backing resolution. The toggle is off by default, is
-shared by lobby and game settings, and applies on the next world frame.
+framebuffer. Depth and stencil retain their existing nearest-neighbor blit.
+UI draws afterward at backing resolution. The launcher and game share the toggle. It starts off and applies on the next world frame.
 
 This does not reduce the world resolution further. Standard mode, Full Retina,
 non-Retina displays, lobby screens and loading screens do not need this upscale.
 Unsupported devices or scaler failures fall back to the existing bilinear
 path and produce a `[MacMetalFX]` warning. Toggle off and on to retry a failure.
-Changing Retina mode still requires a full app restart.
+Switching to or from Standard requires quitting and reopening the game. Switching between the two Retina modes is live.
+
+## Texture ownership and synchronization
 
 With `MacGPUSharing = 1`, the bundled Mesa build exposes a small,
 versioned interface for the current GL read framebuffer. Zink returns its
-Vulkan image and device; KosmicKrisp returns the underlying Metal texture and
+Vulkan image and device. KosmicKrisp returns the underlying Metal texture and
 device. These are borrowed handles, valid only while GL owns the allocation.
 The interface accepts single-plane, non-multisampled 2D color resources with
 one level and layer, and rejects other drivers and unsupported allocations.
@@ -41,7 +50,9 @@ of calling `glFinish` and waiting for each Metal command buffer on the CPU.
 Resize, mode changes and resource destruction still drain outstanding work.
 Older Mesa libraries without the event exports retain synchronous sharing.
 
-Set `MacGPUSharing = 0` to force the compatibility path. Missing export entry
+## Transfer paths
+
+For SDR, set `MacGPUSharing = 0` to force the compatibility path. HDR always needs sharing. Missing export entry
 points, unsupported framebuffers, or Metal errors also fall back automatically.
 The compatibility path reads the world into CPU memory, scales in MetalFX,
 uploads the result back into GL, and uses the existing PBO presentation.
@@ -54,9 +65,11 @@ previous GPU command completes. This avoids SDL's per-frame upload-buffer
 allocation and buffer-to-texture GPU blit. The CPU copy from the mapped PBO is
 still required. Pixel rows are inverted for presentation, while the shared GL
 texture path retains its original orientation. Unsupported textures or Metal
-errors fall back to the previous SDL upload path; resizing permits a retry.
+errors fall back to the previous SDL upload path. Resizing permits a retry.
 
-The small Objective-C++ file compiles with Apple Clang and links only to system
+## Build inputs
+
+The Objective-C++ bridge compiles with Apple Clang and links only to system
 AppKit/Metal/MetalFX/QuartzCore frameworks. It builds with `-O2` and the same macOS
 26 minimum as the app. GCC still builds the engine and synchronized code.
 Scalers and textures are reused until input/output dimensions change, and
@@ -65,7 +78,7 @@ RGBA8, so MetalFX uses perceptual processing without an additional sRGB
 conversion. The CPU compatibility readback stride is padded to 256 bytes.
 
 Engine and lobby changes are committed directly to their forks.
-`sources.lock.json` pins those commits; `scripts/fetch-sources.py` checks them out
+`sources.lock.json` pins those commits. `scripts/fetch-sources.py` checks them out
 without applying a separate patch stack. CircuitAI is pinned by the engine
 fork's submodule commit.
 `patches/mesa-gpu-sharing.patch` is checksum-pinned in `assets.lock.json` and
@@ -74,11 +87,14 @@ unpatched Mesa installation from being silently reused. The release cache key
 already includes the asset lock and Mesa build script.
 
 [macOS HDR output](Development-Rendering-HDR) adds a floating-point world and composition path.
-The existing MetalFX scaler preserves these float values when enabled; HDR
-adds no separate world color-grading or bloom pass. GPU resource sharing now
-has a live toggle in both the lobby Graphics and in-game Display settings.
+The existing MetalFX scaler preserves these float values when enabled. HDR
+adds no separate world color-grading or bloom pass. Change sharing in the launcher’s **Game → Experimental** section or the game’s **Settings → Graphics → Display** menu.
 
 ## Automated checks
+
+Run from the central checkout after a [full app build](Development-Build-and-Test#build-a-local-app) with the matching sources and a real GPU. The sharing probe needs Mesa headers from the work directory. The commands use main’s `mesa-26.3.0`. On [stable 202611.30.4](Development-Setup#which-versions-am-i-building), substitute `build/mesa-work/mesa-26.3.0-rc1/include`. A restored library cache alone may lack the extracted headers.
+
+### Scaler and settings
 
 ```sh
 luajit tests/check-metalfx-settings.lua
@@ -91,12 +107,16 @@ xcrun clang++ -std=c++17 -O2 -fobjc-arc -mmacosx-version-min=26.0 -DMAC_EGL_ZINK
   -framework AppKit -framework Foundation -framework Metal -framework MetalFX -framework QuartzCore \
   -o /tmp/zk-check-metalfx
 MTL_DEBUG_LAYER=1 /tmp/zk-check-metalfx
+```
 
+### Mesa texture sharing
+
+```sh
 xcrun clang -mmacosx-version-min=26.0 -I external/recoil/rts/lib \
   -c external/recoil/rts/lib/glad/glad.c -o /tmp/zk-sharing-glad.o
 xcrun clang++ -std=c++17 -O2 -fobjc-arc -mmacosx-version-min=26.0 -DMAC_EGL_ZINK \
   -I external/recoil/rts -I external/recoil/rts/lib \
-  -I build/mesa-work/mesa-26.3.0-rc1/include \
+  -I build/mesa-work/mesa-26.3.0/include \
   tests/check-gpu-sharing.mm external/recoil/rts/Rendering/GL/MacMetalFX.mm \
   /tmp/zk-sharing-glad.o -framework AppKit -framework Foundation -framework Metal \
   -framework MetalFX -framework QuartzCore \
@@ -107,8 +127,7 @@ MTL_DEBUG_LAYER=1 /tmp/zk-check-gpu-sharing "$PWD/build/mesa"
 The native test needs GPU access. It checks actual GPU output across odd and
 even sizes, color preservation, orientation, row padding, resizing and resource
 recreation. Lua checks cover platform gating, manual config precedence over a
-stale lobby save, persistence, game/lobby synchronization, invalid messages,
-and absence of a restart prompt when toggling MetalFX. The sharing test renders
+stale lobby save, persistence, window behavior across matches and live MetalFX changes. The sharing test renders
 its input in Mesa, scales using the exported textures, and validates the result
 through GL across repeated writes and allocation recreation. The asynchronous
 pass queues repeated overwrites without intermediate CPU readbacks. It also
@@ -116,12 +135,16 @@ checks reusable pixel uploads across odd widths and texture recreation. Its read
 exist only to assert the GPU output. It also checks export of the presentation
 pbuffer and verifies orientation in the actual Metal presentation drawable.
 
+### End-to-end probe
+
 For an isolated skirmish smoke test, copy `tests/widget_metalfx_probe.lua` to
 that profile's `LuaUI/Widgets/`. It captures MetalFX-on and off screenshots,
 toggles the feature, resizes the window to an odd logical size, captures another
 screenshot, exercises GPU-sharing off/on, logs minimap geometry, and exits after
 28 seconds of widget runtime. Do not install this probe into a normal playing
 profile.
+
+### Historical validation on 2026-10-27
 
 The local validation on 2026-10-27 passed the engine build, Lua settings checks,
 native Metal API validation and app bundle audit (53 ARM64 binaries). Isolated
@@ -140,10 +163,12 @@ could shrink and displace the HUD. Fullscreen screenshots were checked after
 this correction in both Full Retina and shared MetalFX modes.
 
 The game still logs existing shutdown errors from unsupported deferred-effect
-widgets; this change does not address those effects. Physical mixed-display
+widgets. This change does not address those effects. Physical mixed-display
 testing and long-session stability and power measurements remain manual.
 
 ## Performance comparison
+
+**Before comparing with the October numbers**, check `app/defaults/springsettings.cfg`. The harness copies that file, including the current `MacFPSLimit = 60`. A capped run can hide differences in throughput. Record the effective limit with your results. The harness also defaults to `--display-link 1` even though the app ships with DisplayLink off. Pass `--display-link 0` explicitly for an ordinary baseline. Unlimited FPS bypasses DisplayLink entirely.
 
 `tests/benchmark-metalfx.py` creates isolated profiles and runs six
 configurations with the same fullscreen output, fixed camera, commander
@@ -155,22 +180,21 @@ VSync remains enabled, as required by this port. The original four cases compare
 CPU-transfer MetalFX, Full Retina, UI Retina and shared MetalFX. Two additional
 cases test shared presentation without MetalFX in UI Retina and Full Retina.
 Results include median, standard deviation, p95, p99, maximum frame interval
-and the percentage over 16.67 ms. These are rendered frame intervals; actual
-display cadence needs a Metal trace.
+and the percentage over 16.67 ms. Use a Metal trace to compare those rendered intervals with actual display cadence.
 
 ```sh
 uv run tests/benchmark-metalfx.py --app /path/to/Zero-K.app \
   --content /path/to/profile-with-maps-and-games \
-  --output build/benchmarks/metalfx --repeats 2
+  --output build/benchmarks/metalfx --repeats 2 --display-link 0
 ```
 
 Use a new output directory for each invocation. Raw per-frame CSV files, logs,
 screenshots and a JSON summary remain there. Average FPS is total rendered
 intervals divided by their total duration. This static skirmish measures the
-rendering paths; it does not predict FPS in a large battle. Avoid other GPU
+rendering paths. It does not predict FPS in a large battle. Avoid other GPU
 workloads while collecting measurements.
 
-### Earlier local results: 2026-10-27
+### Earlier local results 2026-10-27
 
 Apple M3, 8 CPU cores, 16 GiB RAM. All cases used a 3024×1898 fullscreen backing
 framebuffer and 1512×949 logical coordinates, VSync enabled on the built-in
@@ -182,7 +206,7 @@ disabled during measurement.
 
 Each case has two 30-second samples after its own 15-second warm-up. Settings
 below are `MacRetinaMode / MacMetalFXSpatial / MacGPUSharing`. The first three
-cases use CPU presentation; the sharing case also uses direct Metal presentation.
+cases use CPU presentation. The sharing case also uses direct Metal presentation.
 
 | Configuration | Settings | Average FPS | FPS in each pass | Mean frame time | 95th percentile |
 | --- | --- | ---: | --- | ---: | ---: |
@@ -195,7 +219,7 @@ The shared path removed CPU staging copies and averaged about 23% higher FPS
 than CPU-transfer MetalFX in this scene. It was still about 15% slower than
 Full Retina. The measured build retained `glFinish` and Metal command
 completion waits. GPU sharing remains experimental and opt-in. These numbers
-measure this static rendering workload; they do not predict large-battle FPS
+measure this static rendering workload. They do not predict large-battle FPS
 or establish power savings.
 
 Both sample boundaries passed the UI viewport check in all eight retained runs.
@@ -203,7 +227,7 @@ Completed-frame screenshots confirmed HUD placement and a populated minimap
 in each configuration. The sequence with the broken Full Retina UI was discarded.
 The first pair of sharing samples was also excluded after one capture showed a
 different commander selection state. Both sharing samples were repeated with
-selection enforced and verified unchanged throughout sampling; the six baseline
+selection enforced and verified unchanged throughout sampling. The six baseline
 captures retained their expected selection. The repeat used a rebuild whose
 only engine change was making GPU sharing opt-in. Every case explicitly sets
 that option. These are indicative local measurements, not a controlled lab test.
@@ -212,13 +236,13 @@ The consolidated results and measured engine checksums are recorded locally in
 `build/benchmarks/metalfx-2026-10-27-report/summary.json`. Its run entries point to
 the raw CSV, logs and screenshots. Original data is preserved in the `-final`
 and `-sharing-selection` profile directories. `tests/benchmark-metalfx.py` now
-enforces commander selection in every case; `--case` can repeat one configuration.
+enforces commander selection in every case. `--case` can repeat one configuration.
 
-### Presentation and pacing follow-up: 2026-10-27
+### Presentation and pacing follow-up 2026-10-27
 
 The same M3 and static scene were used to check GPU events and reusable uploads.
 The default remains UI Retina, MetalFX off and GPU sharing off. A fresh,
-unprofiled original sample averaged 111.7 FPS; two reusable-upload samples
+unprofiled original sample averaged 111.7 FPS. Two reusable-upload samples
 averaged 111.8 FPS. This change does not establish an average rendered-FPS gain.
 Rendered p95/p99 intervals were 13.68/15.67 ms before and 14.47/16.91 ms after.
 Rendering-loop intervals alone therefore do not establish smoother display output.
@@ -228,20 +252,20 @@ this comparison.
 Actual display intervals were then collected with eight-second Metal System
 Trace captures after the scene warmed up. The comparison was repeated in
 reverse order. The first second and final half-second of each displayed-frame
-sequence were excluded. Both runs used the same Mesa libraries; the original
+sequence were excluded. Both runs used the same Mesa libraries. The original
 app used the saved original engine. Instruments adds overhead, so these
-displayed-FPS values must not be compared with the unprofiled FPS above.
+displayed-FPS values can’t be compared with the unprofiled FPS above.
 
 | Capture | Original SDL upload | Reusable Metal upload |
 | --- | ---: | ---: |
-| Pass 1: displayed FPS | 93.0 | 98.7 |
-| Pass 1: display-interval standard deviation | 4.11 ms | 3.46 ms |
-| Pass 1: median present-request-to-display latency | 10.72 ms | 8.48 ms |
-| Pass 1: p95 present-request-to-display latency | 34.17 ms | 12.94 ms |
-| Reverse pass: displayed FPS | 87.1 | 93.9 |
-| Reverse pass: display-interval standard deviation | 4.19 ms | 3.85 ms |
-| Reverse pass: median present-request-to-display latency | 10.66 ms | 8.93 ms |
-| Reverse pass: p95 present-request-to-display latency | 16.58 ms | 13.62 ms |
+| Pass 1, displayed FPS | 93.0 | 98.7 |
+| Pass 1, display-interval standard deviation | 4.11 ms | 3.46 ms |
+| Pass 1, median present-request-to-display latency | 10.72 ms | 8.48 ms |
+| Pass 1, p95 present-request-to-display latency | 34.17 ms | 12.94 ms |
+| Reverse pass, displayed FPS | 87.1 | 93.9 |
+| Reverse pass, display-interval standard deviation | 4.19 ms | 3.85 ms |
+| Reverse pass, median present-request-to-display latency | 10.66 ms | 8.93 ms |
+| Reverse pass, p95 present-request-to-display latency | 16.58 ms | 13.62 ms |
 
 These traces support retaining reusable uploads, but are short instrumented
 samples. They measure presentation latency, not end-to-end input latency, and
@@ -256,10 +280,10 @@ One preliminary synchronous-sharing sample changed selection and was rejected.
 The GPU-event performance samples preceded the reusable-upload implementation.
 
 Use `--require-reusable-uploads` to reject a benchmark run that falls back to
-SDL, or `--require-gpu-events` to require the new shared synchronization path.
-The new `--case ui_retina_shared` and `--case full_retina_shared` cases isolate
+SDL, or `--require-gpu-events` to require the shared synchronization path.
+The `--case ui_retina_shared` and `--case full_retina_shared` cases isolate
 presentation from MetalFX. Per-frame CSV, screenshots, trace exports and engine
-hashes are retained locally; the combined report is
+hashes are retained locally. The combined report is
 `build/benchmarks/frame-pacing-report-2026-10-27/summary.json`. Display captures
 are in the `frame-pacing-display-2026-10-27` and `frame-pacing-display-repeat-2026-10-27`
 directories. The final build adds only an upload-slot error check, a named ring
@@ -272,15 +296,14 @@ switching through reusable PBO uploads, resizing twice and exiting with status 0
 Screenshots retained populated minimaps and the expected UI viewport. Existing
 unsupported-effect shader and deferred-widget shutdown messages remain.
 
-### Experimental CAMetalDisplayLink: 2026-10-27
+### Experimental CAMetalDisplayLink 2026-10-27
 
 `MacDisplayLink = 1` enables a display-driven wait before SDL polls input and
-the engine updates and renders. It is off by default: the initial measurements
-below did not establish a pacing improvement. This does not move simulation or
+the engine updates and renders. It defaults to off because the initial measurements below showed no clear pacing improvement. This does not move simulation or
 rendering to another thread, and does not change recorded simulation commands.
 
 The link belongs to the presenter's `CAMetalLayer`. Its delegate supplies the
-drawable; presentation does not also call `nextDrawable` while the link is active.
+drawable. Presentation does not also call `nextDrawable` while the link is active.
 It requests the current display's refresh rate and a two-frame latency budget.
 Callbacks during input polling are discarded while a frame is in progress, so
 SDL's nested run loop cannot consume the drawable pool. The explicit frame wait
@@ -290,14 +313,14 @@ context invalidates it and restores the existing presentation path.
 
 The leading explanation for the regression is additional waiting before the
 engine's serial simulation/render work, followed by the existing transfer and
-synchronization costs. A display-link update has a CPU presentation deadline;
-it does not make that work cheaper. CPU/GPU timeline captures are still needed
+synchronization costs. A display-link update has a CPU presentation deadline.
+It does not make that work cheaper. CPU/GPU timeline captures are still needed
 to distinguish missed deadlines from other scheduling effects. See Apple's
 [CAMetalDisplayLink documentation](https://developer.apple.com/documentation/quartzcore/cametaldisplaylink)
 and [update deadline](https://developer.apple.com/documentation/quartzcore/cametaldisplaylink/update/targettimestamp).
 
 Initial single-pass measurements on the same M3, UI Retina at 3024 x 1898,
-MetalFX off and GPU sharing off:
+MetalFX off and GPU sharing off.
 
 | Scene | Existing presenter FPS | DisplayLink FPS | Existing p95 / p99 | DisplayLink p95 / p99 |
 | --- | ---: | ---: | ---: | ---: |
@@ -307,11 +330,11 @@ MetalFX off and GPU sharing off:
 
 These are rendered frame intervals from 30-second samples after 15 seconds of
 warm-up, using fresh isolated Mesa caches. They do not measure displayed frame
-intervals or end-to-end input latency. The normal replay starts at ten minutes;
-the samples cover roughly 611-641 seconds and 612-628 units. Results are local
+intervals or end-to-end input latency. The normal replay starts at ten minutes.
+The samples cover roughly 611-641 seconds and 612-628 units. Results are local
 and preliminary, with no sustained-performance or power claim. The final build
 changes the default to off and resets the requested rate if SDL cannot report
-a display refresh rate; these branches were not exercised by the measured runs.
+a display refresh rate. These branches were not exercised by the measured runs.
 The stress samples cover roughly 1211-1240 game seconds and 599-625 units.
 This heavier rendering scene does not establish the replay's peak unit count.
 Its small throughput difference and mixed tails do not establish a pacing win.
@@ -327,10 +350,12 @@ the recorded simulation. DisplayLink is temporarily disabled during fast-forward
 in both cases, then restored before warm-up. Incidental selection and keyboard
 input are intercepted to keep the scene stable.
 The final stress run began skipping at pregame frame -1, about six seconds after
-LuaUI initialized; it reached frame 36000 before starting the warm-up.
+LuaUI initialized. It reached frame 36000 before starting the warm-up.
 
-For example, compare the same replay with `--display-link 0` and `1`, using a
-different output directory for each run:
+#### Reproduce a replay comparison
+
+Compare the same replay with `--display-link 0` and `1`, using a
+different output directory for each run.
 
 ```sh
 uv run --python python3 python tests/benchmark-metalfx.py \
@@ -345,8 +370,10 @@ profile. Each run logs its sampled simulation frames, unit counts, engine hash
 and replay hash. Battle 2531656 at twenty minutes is an extreme unit-count stress
 test, separate from the normal long-game benchmark.
 
+#### Probe the display link
+
 The native lifecycle probe exercises callbacks, hidden-window waits, resize,
-disable and recreation. Run it with Metal API validation:
+disable and recreation. Run it with Metal API validation enabled.
 
 ```sh
 xcrun clang++ -std=c++17 -O2 -fobjc-arc -mmacosx-version-min=26.0 \
@@ -361,7 +388,7 @@ For a manual check, enable `MacDisplayLink` in an offline game, confirm its log
 entry, then minimize, restore, resize and switch fullscreen. Disable it and
 confirm rendering continues. Move the window between displays with different
 refresh rates when that hardware is available. Compare visible pacing and input
-response with both settings; a successful lifecycle probe alone is not evidence
+response with both settings. A successful lifecycle probe alone is not evidence
 of improved performance.
 
 The earlier local validation run passed its bundle audit, source patch verification, display/settings
@@ -376,14 +403,12 @@ transitions and actual displayed-frame timing remain unverified for DisplayLink.
 
 1. Build with `scripts/build-app.sh`. Launch an offline skirmish on a Retina
    display in Retina text and UI mode.
-2. Enable MetalFX in the in-game Display menu. Check for a `[MacMetalFX] spatial
+2. Enable **MetalFX spatial upscaling** in **Settings → Graphics → Display** in the game. Check for a `[MacMetalFX] spatial
    upscale` log entry with the expected logical and backing sizes. Compare
-   world edges, colors and orientation; confirm UI and text remain sharp.
-3. Toggle off and on while playing. Resize the window and switch fullscreen;
-   check that the world fills the viewport and UI clipping remains correct.
-4. Return to the lobby. Confirm the Graphics toggle matches the game setting.
-   Restart with the opposite `MacMetalFXSpatial` value in `springsettings.cfg`
-   and confirm the lobby honors it.
+   world edges, colors and orientation. Confirm UI and text remain sharp.
+3. Toggle off and on while playing. Resize the window and switch fullscreen.
+   Check that the world fills the viewport and UI clipping remains correct.
+4. Compare the in-game toggle with **Settings → Game → Display → MetalFX Upscaling** in the launcher. Quit completely, set the opposite `MacMetalFXSpatial` value in the test profile’s `springsettings.cfg` and reopen. Confirm an old lobby save doesn’t undo the edit.
 5. Repeat in Standard and Full Retina modes. MetalFX should be bypassed.
    Check non-Retina and mixed-density displays when hardware is available.
 6. Compare frame intervals with the MetalFX toggle off and on, and with
@@ -391,16 +416,10 @@ transitions and actual displayed-frame timing remain unverified for DisplayLink.
    log entries, and verify that switching to the compatibility path does not
    briefly show an old frame. Measure on the hardware you intend to use.
 
-API reference: [Apple's MetalFX spatial scaler](https://developer.apple.com/documentation/metalfx/mtlfxspatialscaler).
+For the scaler API, see [Apple’s MetalFX spatial scaler](https://developer.apple.com/documentation/metalfx/mtlfxspatialscaler).
 
 ### Experimental DisplayLink frame pacing
 
-DisplayLink is available in the lobby graphics settings and in-game under
-Settings / Graphics / Display. It defaults to off (`MacDisplayLink = 0`) and
-applies immediately. It works with shared GPU textures, HDR output, and the
-reusable Metal upload path. SDL upload remains the fallback if Metal presentation
-fails.
+In `MacEGLBridge::WaitForFrame`, a positive `MacFPSLimit` adds a timed wait and caps the requested display rate. Zero uses the display rate. A negative value, disabled `MacDisplayLink` or failed pixel presentation stops the link. Check for `[MacDisplayLink] display-driven frame pacing enabled` before attributing a timing change to this mode.
 
-Initial measurements regressed, so this remains an opt-in experiment. The
-GPU-event synchronization and reusable Metal uploads are integrated alongside
-HDR color handling and the SDL compatibility fallback.
+The launcher’s **DisplayLink Frame Pacing** and in-game Display control apply immediately. The link can pace shared textures, HDR and reusable uploads. SDL remains the fallback if Metal presentation fails. Run the [lifecycle probe](#probe-the-display-link) separately from the [replay comparison](#reproduce-a-replay-comparison). A correct minimize/restore cycle and smooth delivery during a battle answer different questions.

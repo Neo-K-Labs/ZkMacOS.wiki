@@ -1,11 +1,13 @@
-For user-facing controls, read [Graphics and Display](Configuration-Graphics). This page retains implementation details, native checks and dated validation results. Historical benchmark numbers are not a promise of performance on another scene or Mac.
+[HDR Output](Configuration-Graphics#macos-hdr-display-output) controls how the finished game image reaches the display. When a highlight is missing, check three separate stages. Did the game produce a value above SDR white? Did the resolve preserve it? Could the display show it?
 
-OpenAI Codex assisted with the macOS HDR output implementation, settings and tests.
+| Observation | Check next |
+| --- | --- |
+| A light never appears | [Game lighting and deferred buffers](#existing-game-lighting) |
+| The world looks normal but highlights never brighten | [Float resolve, shared textures and display headroom](#output-and-performance) |
+| The interface changes brightness or the image flips | [Native checks and orientation](#checks) |
+| The grid beyond the map turns black | [Vertex color clamping](#map-edge-opacity-regression) |
 
-Enable **macOS HDR display output** in the lobby's **Graphics** settings or
-**Settings → Graphics → Display** in game. It is off by default, applies
-immediately, and works in all three Retina modes. The engine setting is
-`MacHDR = 1`; use `0` for SDR output.
+OpenAI Codex assisted with the HDR implementation, settings and tests. Follow `MacEGLBridge.cpp` and `MacMetalFX.mm` in the [Recoil rendering sources](https://github.com/Neo-K-Labs/RecoilEngine/tree/4a8a8621190bc77146e41bcf9fe1aba8890ff3fe/rts/Rendering/GL). The live `MacHDR` toggle defaults to `0` and works in all three Retina modes. Set it to `1` for the HDR case.
 
 This option preserves the game's existing lighting for an HDR display. It adds
 no color grading, saturation boost, highlight expansion or bloom. Ordinary
@@ -24,7 +26,7 @@ It does not add or replace weapon-light definitions.
 
 Deferred lighting requires `AllowDeferredMapRendering = 1` and
 `AllowDeferredModelRendering = 1` before the game loads. The lobby's normal
-Compatibility Mode Off/On profiles enable these buffers; Extreme disables
+Compatibility Mode Off/On profiles enable these buffers. Extreme disables
 them. Changing these engine prerequisites requires starting another game.
 The macOS output toggle itself remains live. Lighting and bloom choices
 belong to the game's renderer and are independent of the output toggle.
@@ -37,10 +39,11 @@ Actual weapon appearance and brightness still need gameplay evaluation.
 
 ## Output and performance
 
+### World and interface
+
 The macOS bridge renders the world to RGBA16F. It resolves to an RGBA16F UI
 composition target without changing its colors. With MetalFX off, this is a
-GL floating-point blit: there is no extra Metal world-effects pass or bloom
-allocation. With MetalFX on in Retina text and UI mode, the existing spatial
+GL floating-point blit without an extra Metal world-effects pass or bloom allocation. With MetalFX on in Retina text and UI mode, the existing spatial
 scaler resolves the float world while preserving superwhite values. A scaler
 failure falls back to floating-point bilinear scaling.
 
@@ -54,18 +57,19 @@ This is native HDR output for a legacy renderer, not a conversion of all game
 lighting and materials to a physically based, scene-linear pipeline. The game
 continues to define light colors, brightness and effects.
 
-HDR requires macOS EDR support and shared Mesa textures. Unsupported displays
+### Diagnose a fallback
+
+HDR requires macOS extended dynamic range (EDR) support and shared Mesa textures. Unsupported displays
 or presentation failures use SDR and log the reason. Toggle HDR off/on to
-retry a presentation failure. Available brightness is read each frame; logs
+retry a presentation failure. Available brightness is read each frame. Logs
 report `[MacHDR] display brightness headroom …x SDR white`. A value of `1.00x`
 means no extra brightness is currently available. Physical display brightness
 and power conditions can change this headroom.
 
-**GPU resource sharing** is a separate live toggle in both Display/Graphics
-menus, backed by `MacGPUSharing`. It enables shared textures for ordinary
+**GPU resource sharing** is a separate live toggle in the launcher and game, backed by `MacGPUSharing`. It enables shared textures for ordinary
 MetalFX and SDR presentation. HDR always uses sharing even when that switch
 is off. Unsupported ordinary sharing falls back to CPU transfers. Both paths
-retain synchronization waits; no speedup is promised.
+retain synchronization waits. No speedup is promised.
 
 The completed float frame remains readable by game effects and screenshots.
 PNG screenshots clamp superwhite values and cannot show the display's peak
@@ -74,9 +78,11 @@ pbuffer and offscreen framebuffer. GL initializes shared composition textures
 before Metal writes them, preventing their first UI draw from discarding
 external writes.
 
-Apple reference: [EDR tone mapping](https://developer.apple.com/documentation/metal/performing-your-own-tone-mapping).
+See Apple’s guide to [EDR tone mapping](https://developer.apple.com/documentation/metal/performing-your-own-tone-mapping).
 
 ## Checks
+
+[Build the app](Development-Build-and-Test) first. Run the Lua checks against the pinned Chobby checkout. Run the native probe on a Mac with GPU access, from the central repository root.
 
 ```sh
 luajit tests/check-hdr-settings.lua
@@ -95,14 +101,17 @@ MTL_DEBUG_LAYER=1 /tmp/zk-check-hdr
 The native check verifies unchanged SDR colors, unexpanded SDR white,
 preserved original superwhite values, UI white, changing headroom, float
 MetalFX scaling, resizing and SDR restoration. The extended GPU-sharing test
-in [MetalFX/GPU-sharing tests](Development-Rendering-MetalFX) verifies actual GL float resolves and SDR/HDR
+in [the Mesa sharing probe](Development-Rendering-MetalFX#mesa-texture-sharing) verifies actual GL float resolves and SDR/HDR
 presentation orientation with an asymmetric image.
+
+### Historical results on 2026-10-27
 
 The revised engine compiled and linked on an Apple M3 on 2026-10-27. Native
 GPU tests, settings checks and the 60-binary ARM64 bundle audit passed.
-Earlier isolated tests exercised toggling and resizing in all Retina modes;
-the revised path also initialized actual GL4 game lighting. Long battles and
-physical mixed-display testing remain unverified.
+Earlier isolated tests exercised toggling and resizing in all Retina modes.
+The revised path also initialized actual GL4 game lighting. That run didn’t measure sustained HDR behavior in long battles or across physical displays. For a new result, record the Mac, active panel, power conditions and logged headroom alongside the image comparison.
+
+### Isolated game probe
 
 `tests/widget_hdr_probe.lua` is only for isolated profiles. It exercises HDR,
 MetalFX, screen copies and resizing, takes screenshots and exits. It draws no
@@ -112,7 +121,7 @@ visible test overlay and is not packaged in the playable client.
 
 HDR retains legacy vertex-color clamping while allowing fragment-shader RGB
 and additive accumulation above SDR white. The old map-edge extension writes
-fade alpha outside 0–1 to `gl_FrontColor`; disabling vertex clamping caused its
+fade alpha outside 0–1 to `gl_FrontColor`. Disabling vertex clamping caused its
 grid to blend into black. Keeping the legacy clamp restores its SDR opacity
 behavior without clamping HDR fragment colors.
 
@@ -124,3 +133,5 @@ exits. Run it only in an isolated profile. On 2026-10-27, All That Glitters v1.2
 in Full Retina reproduced the broken grid with the old build and showed the
 complete grid in HDR with the fix. The engine recompiled and linked, and the
 native GPU regression test passed with Metal API validation.
+
+For a change to the final presenter, repeat the [resize and mode-switch checks](Development-Rendering-MetalFX#manual-validation) and [mixed-display checks](Development-Validation#fullscreen-displays-and-the-notch). Compare the actual panel with the capture before treating a clipped screenshot as an output failure.

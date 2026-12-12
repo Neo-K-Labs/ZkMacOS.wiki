@@ -1,46 +1,35 @@
-Open **Settings** in the graphical launcher to configure the app before starting Zero-K. These pages cover the macOS additions; Zero-K’s normal gameplay settings remain in the lobby and in-game menus.
+The **launcher** is the Mac window with the **Play** button. Click the **Settings** gear beside **Play** to change how Zero-K runs on your Mac. The **lobby** is where you sign in and choose a game. Once you’re playing, the in-game menu has the usual controls and interface settings.
 
-| Launcher tab | What it covers |
+| I want to… | Where to go in the launcher |
 | --- | --- |
-| **General** | Launcher behavior, Steam integration and updates |
-| **Game** | Display, trackpad, map downloads, start messages and experimental graphics |
-| **Telemetry** | Reporting preferences and manual bug reports |
-| **Maintenance** | User data and settings maintenance |
-| **About** | App and component information |
+| Sharpen text, change FPS or use the space around the notch | [Game → Display](Configuration-Graphics) |
+| Try HDR, GPU sharing or DisplayLink | [Game → Experimental](Configuration-Graphics#macos-hdr-display-output) |
+| Change how the camera moves | [Game → Input](Configuration-Trackpad) |
+| Limit map storage or change the download source | [Game → Downloads & Storage](Configuration-Game-and-Interface#map-downloads-and-storage) |
+| Stop the map marker or announce in chat | [Game → Start Messages](Configuration-Game-and-Interface#start-message-and-commander-marker) |
+| Choose what opens or closes automatically | [General → Launcher or Steam Integration](Configuration-Game-and-Interface#steam-login) |
+| Check for a newer app | [General → Updates](Updating-and-Uninstalling#in-app-updates) |
+| Review reports and attachments | [Telemetry](Telemetry) |
+| Find saves, clear cached maps or reset settings | [Maintenance](User-Data) |
+| Check app, game and engine versions | [About → Version](Reporting-Bugs#find-version-information) |
 
-| Page | What it covers |
-| --- | --- |
-| [Graphics and Display](Configuration-Graphics) | Retina modes, MetalFX, HDR, GPU sharing, DisplayLink, fullscreen and FPS |
-| [Trackpad](Configuration-Trackpad) | Pan, zoom, tilt, sensitivity and momentum |
-| [Game and Interface](Configuration-Game-and-Interface) | Start announcements, commander marker, cursor locking and Steam login |
-| [User Data](User-Data) | Configuration paths, logs, downloads and backups |
+For window mode and mouse capture, see [window and cursor behavior](Configuration-Game-and-Interface#window-and-cursor-behavior).
 
 ## Defaults for a new profile
 
-Before the lobby starts for the first time on each app version, a native
-dialog repeats the warnings about this unofficial, experimental client and links to this project's issue tracker.
-Choose **I Understand** to continue. Acknowledgments are
-saved in `startup-warning-versions.json` in your Application Support data.
+A fresh setup starts windowed on **Low** graphics with **Interface Only** Retina, a **60 FPS** limit and the FPS counter visible. VSync stays on. The optional graphics effects in the launcher start off.
 
-| Setting | Default |
-| --- | --- |
-| Lobby and game display | Windowed |
-| Graphics preset | Low |
-| Retina mode | Interface Only |
-| FPS Limit | 60 FPS unless a value is already saved |
-| Trackpad camera controls | Enabled |
-| Three-finger tilt | Disabled; use Option + two fingers |
-| Lock Cursor to Window | Disabled |
-| Native FPS counter | Enabled |
-| macOS HDR display output | Disabled |
-| Experimental DisplayLink frame pacing | Disabled; toggle in Graphics (lobby) or Graphics → Display (game) |
-| Game start warning and map marker | Warning off, map marker on; toggle separately in launcher **Settings → Game** |
-| VSync | Forced on |
+Trackpad controls are on, three-finger tilt and cursor locking are off. Your commander gets a shared start marker, but there’s no automatic all-chat message. [Crash reporting](Telemetry) starts on in releases. Error reports and optional files start off.
+
+Updating keeps your saved choices, including an existing FPS limit. If you see the [startup warning](Configuration-Game-and-Interface#first-launch-warning) again, that doesn’t mean the update reset your settings.
 
 ## Applying changes
 
-Quit the running Zero-K game before enabling or disabling Retina or changing Notchful Fullscreen. You can switch between Interface Only and Full Retina while the game is running. MetalFX, HDR Output, GPU Resource Sharing, DisplayLink Frame Pacing, and trackpad toggles can be changed while the game is running. The start message settings apply when a match starts.
+| When | What you can change |
+| --- | --- |
+| While playing | Switch between **Interface Only** and **Full Retina**, change FPS, trackpad settings, MetalFX, HDR, GPU sharing and DisplayLink. |
+| Before the next match | Choose your start message and marker. |
+| After quitting the game, with the launcher open | Switch Retina to or from **Off**, change Notchful Fullscreen, ZkLib CDN Downloads or Steam login. Start the game again afterward. |
+| With a full app restart | Follow the [telemetry instructions](Telemetry#reporting-controls) when changing the master switch. |
 
-Updating the app preserves saved preferences. These defaults apply to a new profile, not every update.
-
-If a setting is missing, compare your installed release with the wiki’s current-source instructions. Newer options may not be included in an older published build.
+If a control stays dimmed, [check what’s running](Troubleshooting#a-display-setting-does-not-apply). Older releases can have different labels and fewer options.

@@ -1,47 +1,46 @@
-Report ZkMacOS problems in [this project’s issue tracker](https://github.com/Neo-K-Labs/ZkMacOS/issues). Do not send port-specific reports to the official Zero-K developers.
+Report Mac port problems in **[ZkMacOS issues](https://github.com/Neo-K-Labs/ZkMacOS/issues)**. Please don’t send them to the official Zero-K developers. If you’re unsure whether it’s a bug, [ask on Discord](Getting-Help).
 
 ## Before opening an issue
 
-1. Search existing issues and [Known Issues](Known-Issues) for the same symptom.
-2. Note your app release and macOS version. Say whether you installed the DMG, used Homebrew, or built from source.
-3. Try the relevant [troubleshooting steps](Troubleshooting). For graphics problems, record a comparison with the experimental graphics switches off; do not discard the failing settings.
-4. Write the smallest repeatable sequence you can find. If it is intermittent, say how often it occurs rather than calling it reliably reproducible.
-5. Preserve the relevant [logs](User-Data#collect-logs) and screenshots before restarting or changing the scene.
+1. Save the [logs](User-Data#collect-logs) and a screenshot before another launch changes the evidence.
+2. Search the [issue tracker](https://github.com/Neo-K-Labs/ZkMacOS/issues) and [known issues](Known-Issues). If someone reported the same problem, add any new details there.
+3. Try the relevant [troubleshooting steps](Troubleshooting). Note what changed. For an intermittent problem, estimate how often it happens.
 
 ## What to include
 
-Copy this into a [new issue](https://github.com/Neo-K-Labs/ZkMacOS/issues/new) and fill in what you know:
+[Open a new issue](https://github.com/Neo-K-Labs/ZkMacOS/issues/new) or [start from the launcher](Telemetry#report-a-bug-manually). Check what GitHub filled in. If the form is missing or blank, copy the outline below and fill in what you know.
 
 ```text
-Summary:
+Summary
 
-App release/build number:
-Installation method: DMG / Homebrew / local build
-Mac model/chip and RAM:
-macOS version:
-Display(s), resolution/scaling, fullscreen/windowed:
+Environment
+- App version and build, DMG / Homebrew / source
+- Mac model, chip, memory and macOS version
+- Display, resolution, scaling and window mode
 
-Steps to reproduce:
+Description
+- What I expected
+- What happened, how often and when it started
+
+Steps to reproduce
 1.
 2.
 3.
 
-Expected behavior:
-Actual behavior:
-Frequency / when it started:
+Screenshots & Files
+- Relevant logs, crash report, recording or confirmed Sentry event ID
 
-Graphics preset and Retina mode:
-MetalFX / macOS HDR / GPU sharing / DisplayLink / notchful fullscreen:
-Game version, map, and match/replay details if relevant:
-Relevant logs, screenshots, or crash report:
-Workaround or comparison tested:
+Workarounds and comparisons
+- What I tried and what changed
 ```
 
-For a source build, include the central repository commit and relevant fork revisions. If a build fails, attach the failing stage’s log and the first actual error, not just the final “build failed” line. [Building and Testing](Development-Build-and-Test) explains the log locations.
+Include the environment, description and steps even if you can’t reproduce it every time. For a source build, add the central commit and relevant fork revisions. For a build failure, include the first actual error and the [failing stage’s log](Development-Build-and-Test#build-failures).
 
 ## Find version information
 
-Use the installed release label and, when needed, inspect the app without launching a game:
+Open **Settings → About → Version** in the launcher for the app, Chobby, engine and supported Zero-K game versions. For a mismatch, include the launcher message, required version if shown and engine version in `infolog.txt`.
+
+If the launcher won’t open, run these commands in Terminal. Adjust the app path if needed. They print the release, build number and macOS details.
 
 ```sh
 defaults read /Applications/Zero-K.app/Contents/Info CFBundleShortVersionString
@@ -49,18 +48,12 @@ defaults read /Applications/Zero-K.app/Contents/Info CFBundleVersion
 sw_vers
 ```
 
-Adjust the path if your app is installed elsewhere. For engine-version mismatches, also include the required version shown by the server and the engine version recorded in `infolog.txt`.
-
 ## Share useful evidence
 
-`infolog.txt` and `log/` are under `~/Library/Application Support/Zero-K`. Preserve the log from the failing session before another run replaces it. A screenshot or short recording is useful for invisible panels, incorrect scaling, notch placement, color/orientation bugs, and frame-pacing symptoms. For multiplayer problems, distinguish joining live, catching up, reconnecting and replay playback.
-
-Review attachments for passwords, authentication tickets, account details and other personal data. Do not upload the whole Application Support directory. Do not attach private signing keys or a private replay without permission to share it. If redacting a detail would remove information needed to reproduce the problem, say so and arrange a private handoff with the maintainer.
-
-A connection or a short test is not evidence of full multiplayer synchronization or long-session stability. Describe what actually happened, and include the point at which behavior diverged.
+- **Graphics** — Include the preset, Retina mode, FPS limit, MetalFX, HDR, GPU sharing, DisplayLink and Notchful Fullscreen choices. A short recording helps with stutter, scaling, missing panels and color or orientation problems.
+- **Multiplayer** — Include game version, map, match or replay details and when the problem began. Say whether you joined live, caught up, reconnected or watched a replay. For a sync problem, describe when play diverged.
+- **Privacy** — GitHub issues are public. Remove passwords, login tickets, personal details and private keys. Don’t post a whole profile or share a private replay without permission. If redaction would hide the problem, ask the maintainer about a private handoff.
 
 ## Optional Sentry reports
 
-Use **Settings → Telemetry → Report a Bug…** to prepare attachments and open the structured GitHub issue form with environment details prefilled. Saved attachment defaults initialize each manual report; manual choices do not change those defaults. You can report on GitHub without a Sentry upload. Local development builds never upload to Sentry.
-
-Read [Telemetry](Telemetry) for consent, attachments, collected data, privacy and reporting limitations. Sentry reports complement reproduction steps and do not capture every bug or prove its cause.
+A [manual Sentry upload](Telemetry#report-a-bug-manually) can give maintainers private diagnostic files. You can also file directly on GitHub without uploading anything to Sentry. Either way, explain how to trigger the problem. Reports can miss bugs and don’t establish a cause.

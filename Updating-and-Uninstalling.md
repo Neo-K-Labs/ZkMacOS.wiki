@@ -1,35 +1,36 @@
+Updating replaces the app. Your [settings, saves, replays and downloads](User-Data) live separately. If the launcher says **Update ZkMacOS to play**, start with the in-app check.
+
 ## In-app updates
 
-In the graphical launcher, open **Settings → General → Updates**. Select **Check for Updates…** to check manually, or change **Install updates automatically**. Automatic updates are enabled by default in releases with Sparkle configured. The launcher checks at startup and schedules checks hourly while open. During a compatibility failure or when the lobby check is unavailable, it schedules checks every 30 minutes while open.
+1. In the launcher, open **Settings → General → Updates**. Your installed version appears there.
+2. Click **Check for Updates…**. If there’s an update, follow the prompts. If you’re in a match, finish it and quit Zero-K normally. The updater waits for the game and its helper to exit before installing and reopening the app.
+3. Check the version again. A new release can show the [startup warning](Configuration-Game-and-Interface#first-launch-warning) again. If the latest version still won’t let you play, [check the launcher message](Troubleshooting#play-is-unavailable).
 
-If an update is ready while you are playing, finish your match and quit Zero-K
-normally. Installation and relaunch wait until the helper and engine exit;
-the updater does not forcibly stop a match.
+**Install updates automatically** starts on in releases. The launcher checks at startup and normally schedules checks hourly while open. After a version mismatch or an unavailable lobby check, it retries compatibility every 30 minutes while open and can also look for an app update if automatic checks are enabled.
+
+Sparkle handles updates for both installation methods. It can download a smaller patch when one fits your build or use the full DMG. You don’t need to install a `.delta` file yourself.
 
 ## Replace the app manually
 
-Sometimes, you might need to update manually, say if a release pushes a faulty auto updater.
-In such a scenario, finish any ongoing games and quit Zero-K completely. Download the new DMG from [Releases](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest), then replace the old app in Applications with the new one. [Installation](Installation) covers checksum verification and macOS approval instructions.
+If you installed from a DMG and the updater isn’t working, quit the game and launcher completely. Follow [the DMG instructions](Installation#download-the-dmg-and-install-the-app) with the newest release. Choose **Replace** when Finder asks about the old app. Leave Application Support alone.
 
-Your [user data](User-Data) is located separately from the `Zero-K.app` file, so it will remain safe during a manual update. The newly downloaded app version may show its first-launch warning again; this does not mean your settings were erased, this is intended.
+## Optional update through Homebrew
 
-## Optional: update through Homebrew
-
-If Homebrew manages your copy, quit Zero-K before running:
+Quit Zero-K and wait for any in-app update to finish. If [Homebrew manages your copy](Installation#optional-homebrew-installation), run
 
 ```sh
 brew update
 brew upgrade --cask smallketchup82/zkmacos/zkmacos
 ```
 
-The cask is marked `auto_updates true`. Sparkle can update the app too, but it does not update Homebrew’s receipt; an explicit Homebrew upgrade may reinstall a version Sparkle already installed. Let an active update finish before switching update methods. Do not run a Homebrew upgrade during a game.
+The cask declares `auto_updates true`. An in-app update doesn’t update Homebrew’s receipt, so an explicit upgrade may reinstall a version you already have. Check the installed app’s version before switching methods.
 
 ## Uninstall
 
-For a manual installation, quit Zero-K and move `Zero-K.app` from Applications to Trash. For a Homebrew installation:
+Quit Zero-K. For a manual install, move **Zero-K.app** from Applications to the Trash. For a Homebrew install, run
 
 ```sh
 brew uninstall --cask smallketchup82/zkmacos/zkmacos
 ```
 
-Both leave your [settings, downloads, saves and replays](User-Data) in Application Support. Keep that folder if you may return to the game. Removing it yourself also removes those files; back it up first.
+Both methods leave your [game data](User-Data#location-and-contents) in place. Keep it if you might play again. Removing the folder also removes your local saves, replays, downloads and settings. [Back it up](User-Data#back-up-or-move-to-another-mac) first.

@@ -1,59 +1,31 @@
-The source repository’s [LICENSE](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/LICENSE) and [third-party notice file](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/THIRD_PARTY.md) remain versioned with releases. The notice file is also bundled in `Zero-K.app/Contents/Resources/licenses/`; it is retained in the source repository because packaging consumes it.
+ZkMacOS is an unofficial Mac build of [Zero-K](https://zero-k.info/). The Zero-K team and community created the game, lobby and artwork. Each upstream project keeps its copyrights and licensing terms.
 
-This application is an unofficial macOS build of Zero-K. Copyright remains
-with the respective authors. The application does not contain a player's
-account, saved login, maps, game downloads, replays or logs.
+## Which license applies?
 
-Unless a file states otherwise, original ZkMacOS code, scripts, documentation,
-configuration defaults, and artwork are licensed under the GNU General Public
-License, version 2 or any later version (GPL-2.0-or-later). This follows the
-Zero-K game repository's GPL v2 licensing. Upstream and third-party works
-retain their existing licenses, including the infrastructure launcher's GPL v3;
-the ZkMacOS license does not replace those terms.
+Unless a file says otherwise, original ZkMacOS code, scripts, documentation, configuration defaults and artwork are licensed under the [GNU General Public License, version 2 or later](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/LICENSE) (`GPL-2.0-or-later`). This follows the Zero-K game repository’s GPL v2 licensing. The upstream infrastructure launcher remains GPL v3.
 
-The distribution includes Recoil and Chobby (GPL v2 or later), the Zero-K
-launcher code (GPL v3), Mesa/Zink/KosmicKrisp (MIT and notices in the Mesa
-source tree), SDL/sdl2-compat (zlib), FreeType (FTL/GPL), fontconfig (MIT),
-OpenAL Soft (LGPL), DevIL (LGPL), GCC runtime libraries (GPL with the GCC
-Runtime Library Exception), and their dependencies. Preserve each component's
-copyright and license. Native dependency inventory and build revisions are
-included alongside this file.
+See the [third-party notices](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/THIRD_PARTY.md) for the source distribution. For a particular release, use its tagged sources. [202611.30.4](https://github.com/Neo-K-Labs/ZkMacOS/blob/202611.30.4/docs/THIRD-PARTY.md) keeps the same notices under `docs/`. The build copies them into `Zero-K.app/Contents/Resources/licenses/THIRD-PARTY.md`.
 
-The ARM64 helper includes the .NET runtime, whose MIT license and third-party
-notices are included from the self-contained publish output. Managed launcher
-dependencies retain their original licenses; package notices are collected
-from the restored NuGet artifacts during the build.
+## Projects in the app
 
-The Steamworks.NET binding is MIT licensed. The accompanying Steam API binary
-is Valve's redistributable from the official Steamworks.NET release, thinned
-and re-signed for this application;
-Valve's rights and Steamworks terms are separate from the binding's license.
-Steam is optional for ordinary Zero-K account/offline play and required for
-Steam sign-in. No Steam client, account credentials or authentication tickets
-are included in the application.
+| Component | Terms and credits |
+| --- | --- |
+| [Recoil](https://github.com/beyond-all-reason/RecoilEngine) and [Chobby](https://github.com/ZeroK-RTS/Chobby) | GPL v2 or later. Lobby art, music and AI scripts retain their own source and asset notices. |
+| [Zero-K infrastructure launcher](https://github.com/ZeroK-RTS/Zero-K-Infrastructure) | GPL v3. The ARM64 helper includes the self-contained [.NET runtime](https://github.com/dotnet/runtime), its MIT license and third-party notices. Managed dependencies keep their licenses. Packaging collects notices from restored NuGet artifacts. |
+| [Mesa, Zink and KosmicKrisp](https://gitlab.freedesktop.org/mesa/mesa) | MIT and the additional notices in the Mesa source tree. |
+| SDL/sdl2-compat, FreeType, fontconfig and FreeSans | SDL/sdl2-compat uses zlib, FreeType uses FTL/GPL and fontconfig uses MIT. FreeSans has separate font notices. |
+| OpenAL Soft, DevIL and GCC runtimes | LGPL for OpenAL Soft and DevIL. GCC runtime libraries use the GPL with the GCC Runtime Library Exception. |
+| [Steamworks.NET](https://github.com/rlabrecque/Steamworks.NET/releases/tag/2025.164.1) | The binding is MIT licensed. Valve’s Steam API redistributable comes from the official Steamworks.NET release and is thinned and re-signed for the app. Valve’s rights and Steamworks terms apply separately. |
+| [Sparkle](https://github.com/sparkle-project/Sparkle) | MIT, included as `Sparkle-MIT.txt`. Packaging preserves the framework and helper signatures. |
 
-Sparkle supplies native app updates under the MIT license. Its framework and
-helper signatures are preserved; its license is included as `Sparkle-MIT.txt`.
+The app includes no Steam client, accounts, saved logins, authentication tickets, player logs or replays. Steam is optional except for Steam sign-in. Players download the game content and maps separately.
 
-FreeSans font notices are included separately. Lobby art/music and AI scripts
-retain the notices and attribution in their source repositories and assets.
-Game content and maps are downloaded separately by the user.
+## Redistributing a build
 
-Publish corresponding source and build instructions with a public release.
-The exact fork revisions and dependency sources are listed in the lock files.
-Do not publish a binary release without publishing the matching source,
-patches and notices.
-
-Upstreams:
-
-- https://github.com/beyond-all-reason/RecoilEngine
-- https://github.com/ZeroK-RTS/Chobby
-- https://github.com/ZeroK-RTS/Zero-K-Infrastructure
-- https://gitlab.freedesktop.org/mesa/mesa
-- https://github.com/rlabrecque/Steamworks.NET/releases/tag/2025.164.1
-- https://github.com/dotnet/runtime
-- https://github.com/sparkle-project/Sparkle
+Preserve every component’s copyright and license notices, including those of its dependencies. Publish the corresponding source, exact fork revisions, patches, dependency pins, build instructions and notices with a public binary. [Distribution](Development-Distribution) explains the inventories under `Contents/Resources/`. Use [the release’s own lock files](Development-Setup#which-versions-am-i-building) to identify its sources.
 
 ## AI disclosure
 
-The macOS port changes, build tooling and documentation were developed with substantial assistance from **OpenAI Codex**. That does not establish correctness. Local tests and manual playtesting have been performed, while broader hardware, long-game and multiplayer validation remains necessary. This disclosure concerns the port’s work and does not attribute the upstream projects’ contributors’ work to AI.
+OpenAI Codex was used extensively to help write the macOS port, build tools and documentation. This disclosure covers ZkMacOS alone and makes no claim about how upstream contributors created their work.
+
+Local checks and manual playtesting have included long sessions and multiplayer games. Testing across different Macs remains limited. See [known issues](Known-Issues) and the [validation notes](Development-Validation) for what still needs checking.

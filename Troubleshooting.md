@@ -1,47 +1,54 @@
-Start with the [known issues](Known-Issues) and note your installed release. If the problem persists, follow [Reporting Bugs](Reporting-Bugs) so there is enough information to reproduce it.
-
-## macOS blocks the app
-
-The app is ad-hoc signed, not Developer ID signed or notarized. Download it from this project’s [Releases](https://github.com/Neo-K-Labs/ZkMacOS/releases), verify the checksum, and follow [Installation → macOS approval](Installation#approve-the-downloaded-app-in-macos). Only approve a copy you trust. A Sparkle update signature is separate from Apple’s initial approval process.
-
-## The app does not start
-
-Check that the Mac is Apple Silicon and runs macOS 26 or newer. Install the app in Applications and eject the DMG before launching. Do not copy just the engine executable out of the bundle; its libraries and resources are required.
-
-Preserve the relevant [launcher log and crash report](User-Data#collect-logs). An Intel Mac or an older macOS version is not supported by these builds.
-
-## Steam login does not respond
-
-Start the normal macOS Steam client and sign in first, then fully quit and reopen Zero-K. The port does not require Zero-K’s Steam-store installation. Try ordinary Zero-K account login or offline play to separate a Steam connection problem from a general startup problem.
-
-## Graphics are slow, distorted, or missing
-
-Start with Low graphics, **Interface Only** Retina, and MetalFX, HDR, GPU sharing and DisplayLink off. Quit Zero-K before turning Retina on or off. Compare the same map and camera before and after changing one setting. Full Retina draws more world pixels; optional features do not guarantee a speedup.
-
-For HDR brightness or color problems, test with **macOS HDR display output** off first. This is separate from the game’s lighting/HDR controls. If enabling a feature logs a fallback warning, include that warning in your report.
-
-## UI panels become transparent or disappear
-
-This is an unresolved reported issue during some live multiplayer joins. Capture a screenshot and preserve `infolog.txt` before changing settings or reloading the UI. Note whether it happens on first join, catch-up, reconnect, and replay playback. `/luaui reload` rebuilds LuaUI, but it has not been confirmed to recover this particular problem. See [Known Issues](Known-Issues).
-
-## A display setting does not apply
-
-Quit the running game before turning Retina on or off or changing Notchful Fullscreen. Switching between Interface Only and Full Retina is supported while the game is running. Graphics features added in newer source may be absent from an older release. Check the option’s [configuration page](Configuration) before editing files.
-
-## Trackpad gestures are unexpected
-
-Disable three-finger tilt and use Option + two fingers. Check system-reserved gestures and [Trackpad configuration](Configuration-Trackpad). A camera gesture is separate from tap-to-click or secondary click.
-
-## Updating fails
-
-Finish the game and quit normally; Sparkle waits for the engine and helper to exit. Do not run Homebrew upgrades at the same time. You can replace the app with the latest DMG while keeping [Application Support](User-Data). Local builds without the public verification key have updating disabled. See [Updating and Uninstalling](Updating-and-Uninstalling).
+Start with the last thing you could do. If the launcher opened, [check the message below Play](#play-is-unavailable). If the game ran and then failed, [copy the logs](User-Data#collect-logs) before opening it again.
 
 ## Play is unavailable
 
-If the launcher says **Update ZkMacOS to play**, its compatibility check found a mismatch. Open **Settings → General → Updates** and select **Check for Updates…**. If no update is available, include your release and the component named by the launcher when [reporting the problem](Reporting-Bugs).
+| Launcher message | What to do |
+| --- | --- |
+| **Checking Zero-K versions…** | Give the check time to finish. The release launcher checks again before starting if the last result is old. |
+| **Update ZkMacOS to play** | Note which component the message names (engine, game or Chobby, the lobby). [Use **Check for Updates…** in the launcher](Updating-and-Uninstalling#in-app-updates). Reopen the updated launcher and try **Check Again** if prompted. |
+| **Couldn’t verify the current engine and game versions with the Zero-K lobby** | Check your internet connection and choose **Check Again**. This means the check couldn’t finish. It doesn’t establish a version mismatch or a lobby outage. |
+| **The bundled Zero-K engine is missing** or **This build is missing its version information** | [Replace the complete app](Updating-and-Uninstalling#replace-the-app-manually). Leave your game data in place. |
 
-If the launcher says it could not verify versions with the lobby, check your connection and select **Check Again**. A failed network check is different from a confirmed version mismatch. A matching version string alone does not make a different engine compatible; do not edit it to bypass the check. Port maintainers follow [Engine Updates](Development-Engine-Updates).
+**Already on the latest release?** Compare [Settings → About](Reporting-Bugs#find-version-information) with the [published download](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest). If a mismatch persists, use **Neo-K Discord** or [get help](Getting-Help) with the version, component and exact message. A compatible Mac build may still need to be released. You can leave the launcher open for retries or check back later.
+
+Changing a version string won’t make different game simulations compatible. Reinstalling the same release or deleting maps won’t update its engine. Offline play is inside the lobby and can’t get you past a blocked **Play** button.
+
+## macOS blocks the app
+
+Follow [macOS approval](Installation#approve-the-downloaded-app-in-macos) for a trusted download. The update signature doesn’t establish an Apple-verified publisher. If macOS warns about damage or malware, stop and [ask for help](Getting-Help).
+
+## The app does not start
+
+Check the [Mac requirements](Installation#requirements). Open the complete app from Applications after ejecting the disk image. The engine depends on libraries inside the app. If it closes right away, collect the [launch log and any Mac crash report](User-Data#collect-logs).
+
+## Steam login does not respond
+
+Start the Mac Steam client, sign in, then quit and reopen Zero-K. If it still stalls, [turn off Steam login](Configuration-Game-and-Interface#steam-login) and try a Zero-K account or offline play. Mention whether that worked when you ask for help.
+
+## Graphics are slow, distorted, or missing
+
+1. Save a screenshot and note the current settings. Pick a view you can return to on the same map.
+2. Try Low graphics, **Interface Only** Retina and [MetalFX, HDR, GPU sharing and DisplayLink](Configuration-Graphics) off. For a brightness or color issue, try **HDR Output** off first. The game’s lighting settings are separate.
+3. Restore one option at a time. Check the same camera position and [FPS counter](Configuration-Graphics#retina-modes-metalfx-and-fps). Include any fallback warnings from `infolog.txt` in your report.
+
+## UI panels become transparent or disappear
+
+Capture the screen before changing anything. Note whether this happened on a live join, during catch-up, after reconnecting or in a replay. If you try `/luaui reload` afterward, record the result. It rebuilds the interface, but we don’t know whether it fixes [this issue](Known-Issues).
+
+## A display setting does not apply
+
+Check [when the change takes effect](Configuration#applying-changes). Wait for the game to finish loading before retrying a change it didn’t confirm. For MetalFX, check the Retina mode. For DisplayLink, check the FPS limit. Older releases may lack a control entirely.
+
+## Trackpad gestures are unexpected
+
+Try the [gesture checks](Configuration-Trackpad#troubleshooting-gestures) to separate camera movement from Mac gestures and click settings.
+
+## Updating fails
+
+Finish your match and quit normally. If an update is still installing, let it finish before using Homebrew. If the updater is missing or broken, [replace the app manually](Updating-and-Uninstalling#replace-the-app-manually) or [upgrade the cask](Updating-and-Uninstalling#optional-update-through-homebrew). Local builds without the public update key have no updater.
+
+Still stuck? [Report the problem](Reporting-Bugs) with your version and the last step that worked.
 
 ## Build or release failures
 
-Use [Building and Testing](Development-Build-and-Test#build-failures) for compiler, SDK, cache and native-library failures, or [Creating a Release](Development-Releases#failures-and-retries) for preflight/signing/upload failures.
+See [build failures](Development-Build-and-Test#build-failures) for compiler, SDK, cache and library errors, or [release retries](Development-Releases#failures-and-retries) for signing, preflight and upload errors.

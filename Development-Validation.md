@@ -1,52 +1,52 @@
-The current target is Apple Silicon with macOS 26+ and Metal 4. The app is
-built from version-pinned source and dependency inputs; byte-for-byte identical
-DMGs are not currently claimed.
+Use these checks alongside [build and test](Development-Build-and-Test). Long sessions and multiplayer have been playtested. The open question is how well that experience carries across Apple Silicon models, displays and macOS versions. This page records what to check next and what earlier tests actually showed.
 
-- Test a downloaded DMG on another Apple Silicon Mac with no developer tools,
-  Mono, .NET or Homebrew installed, including the normal macOS trust process.
-- Validate a full multiplayer match against the matching Windows/Linux engine;
-  reporting the correct version and connecting are not synchronization proof.
-- Test multiple displays, changing Retina density, menu bar/notch placement and
-  cursor capture on more hardware. macOS fullscreen now avoids redundant window
-  resizing and framebuffer readbacks when hiding/restoring the persistent Mesa
-  context. Still validate repeated lobby/game transitions, Command-Tab, native
-  titlebar fullscreen and display disconnection during a real match.
-  Run `uv run --no-project --python python3 python tests/check-fullscreen.py`
-  for transition/geometry regression checks; add `--native` for a short real
-  SDL/Cocoa fullscreen and window restoration probe (opens a temporary window).
-- Validate automatic notch-HUD switching on more MacBook models, external
-  monitors and UI scales. The gap follows the active display's native camera
-  boundaries. Native Spaces fullscreen, notch-covering fullscreen and windowed
-  restoration have local probes; multi-display disconnection and full-match
-  transitions still need broader testing. Run `luajit tests/check-notch-spacing.lua`
-  and `luajit tests/check-notch-settings.lua` for layout/settings regressions.
-  Native coverage probe: compile `tests/check-notch.mm` with the engine's Mac
-  WindowManagerHelper, SDL2 and AppKit, then run with and without `custom`.
-- Investigate intermittent missing Chili panel backgrounds after joining a
-  multiplayer match. Reported again on Onyx Cauldron 2.2.2 in TAW on October 28:
-  rejoining the same live match retained the problem, while the owner's replay
-  displayed normally. Saved HUD opacity settings were 0.95–1.0; all 1,161
-  inspected UI Lua files and skin assets passed pool checksums. The affected
-  sessions used old Chili, with macOS HDR disabled, and logged no Chili errors.
-  An isolated replay also retained visible panels after starting and skipping to
-  frame 3,600. This does not reproduce a live join. Root cause remains
-  unconfirmed. Compare live join/catch-up rendering with
-  replay playback, including Chili's deferred texture loading and cached display
-  lists. If it recurs, capture it before trying `/luaui reload`; that command
-  rebuilds LuaUI, but recovery of this particular symptom is not yet verified.
-- Optional graphics effects still need individual compatibility work, including
-  geometry-shader selection, Xray glow, nightvision and a deferred widget's
-  shutdown path. Do not advertise complete GL 4.6 feature support.
-- Measure long-game memory, frame pacing and power use with shared GPU textures
-  and the CPU compatibility path. GPU event synchronization and reusable Metal
-  uploads now have local native checks and short measurements; validate sustained
-  behavior and mixed-display transitions on more Apple Silicon models.
-- CAMetalDisplayLink is experimental and disabled by default. Initial static and
-  normal-replay samples regressed. Investigate missed presentation deadlines and
-  compare actual displayed intervals before considering it a default. Validate
-  sustained behavior, external-display rate changes and one-frame versus
-  two-frame scheduling on more hardware.
-- Revisit the legacy AnyCPU shared-library build so developers no longer need
-  Mono MSBuild. The distributed ARM64 app already bundles its native .NET runtime.
-- Keep upstream source/third-party notices and exact build pins current when
-  updating the game-compatible engine branch or helper runtime.
+For each result, record the app build, fork revisions, Mac chip and memory, OS, display resolution and refresh rate, game version, scene, settings and duration. Include a comparison where possible. State which cases you couldn’t run. A quiet crash tracker doesn’t establish stability.
+
+## Test the player’s path
+
+1. On another supported Mac without Xcode, Mono, .NET or Homebrew, use the [published DMG](Installation), including normal macOS approval. Check the launcher, initial download, first skirmish and reopening with existing settings. A local relocation test misses the downloaded app’s trust path.
+2. For an update, record the previous build and chosen update route. Finish the game and check that installation waits for exit. Verify the new version, retained files, FPS choice and [reporting preferences](Telemetry).
+3. For an [engine update](Development-Engine-Updates), play a full multiplayer match with matching Windows or Linux clients. Record any sync error and the point of divergence. Reaching the lobby or loading a map only checks startup.
+4. Compare long-game memory, power and frame times with [GPU sharing](Development-Rendering-MetalFX) enabled and disabled. Include more Mac models and mixed refresh rates. Keep the scene and FPS cap constant.
+
+## Fullscreen, displays and the notch
+
+Run the transition and geometry checks with the pinned Recoil source. The native variant opens a temporary SDL/Cocoa window.
+
+```sh
+uv run --no-project --python python3 python tests/check-fullscreen.py
+uv run --no-project --python python3 python tests/check-fullscreen.py --native
+luajit tests/check-notch-spacing.lua
+luajit tests/check-notch-settings.lua
+```
+
+Check coverage separately in native Spaces fullscreen and the custom mode that can span the notch.
+
+```sh
+mkdir -p build
+clang++ -std=c++17 -fblocks -framework AppKit -I external/recoil/rts \
+  $(sdl2-config --cflags) tests/check-notch.mm \
+  external/recoil/rts/System/Platform/Mac/WindowManagerHelper.cpp \
+  $(sdl2-config --libs) -o build/check-notch
+build/check-notch
+build/check-notch custom
+```
+
+Repeat lobby/game transitions, Command-Tab, title-bar fullscreen and window restoration. The Mac path keeps a persistent Mesa context and avoids redundant resize and readback work during hide and restore. Look for wrong viewport size, pointer capture or stale frames. Move between displays with different densities and rates, change UI scale and disconnect the external display during a test match.
+
+Check the compact resource bars on both sides of the active camera housing. Expect the standard layout below the notch, in a window or on an unnotched display. Earlier probes covered both fullscreen types and window restoration. They don’t cover every machine or a display disconnect during play.
+
+## Reproduce transparent Chili panels
+
+On October 28, a live join on Onyx Cauldron 2.2.2 in TAW showed missing Chili panel backgrounds. Rejoining the same match retained the problem. The owner’s replay displayed normally. An isolated replay also retained visible backgrounds after starting and skipping to frame 3,600.
+
+The affected sessions used old Chili with macOS HDR off. Saved HUD opacity was 0.95–1.0. Checksums passed for all 1,161 inspected UI Lua files and skin assets in the pool. The logs showed no Chili errors. None of those observations identifies the cause.
+
+Capture the live failure [before reloading](Troubleshooting#ui-panels-become-transparent-or-disappear). Compare initial join, catch-up, reconnect and replay at the same point. Inspect deferred texture loading and cached display lists. Record whether `/luaui reload` helps instead of assuming recovery.
+
+## Rendering and build work still open
+
+- Check geometry-shader selection, Xray glow, nightvision and deferred widget shutdown separately. Don’t infer complete OpenGL 4.6 support from one working effect.
+- For [DisplayLink](Development-Rendering-MetalFX#experimental-cametaldisplaylink-2026-10-27), compare actual displayed intervals, missed deadlines and one-frame versus two-frame scheduling. Initial static and normal replay samples regressed. Check sustained behavior and external rate changes before reconsidering the default.
+- For [HDR](Development-Rendering-HDR), compare real displays as well as native probes. A standard screenshot clips the highlights.
+- Revisit the legacy AnyCPU build that still needs Mono MSBuild. Check runtime, source pins and notices whenever the game-compatible branch or helper changes. Versioned inputs don’t imply byte-identical DMGs.

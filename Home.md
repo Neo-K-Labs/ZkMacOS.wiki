@@ -1,28 +1,27 @@
-Welcome to the ZkMacOS wiki.
+ZkMacOS lets you play [Zero-K](https://zero-k.info/) on an **Apple Silicon Mac running macOS 26 or newer**. You get the familiar Zero-K lobby, skirmishes, spectating and online matches, with Mac trackpad controls and Retina graphics. Intel Macs aren’t supported.
 
-ZkMacOS packages Zero-K for Apple Silicon Macs running **macOS 26 or newer**, with GPU acceleration, native trackpad controls, Retina rendering, and a self-contained `Zero-K.app`.
+**[Download Zero-K for Mac](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest)** · [Install guide](Installation) · [Troubleshooting](Troubleshooting) · [Discord](https://nk.smkt.ca)
 
-This is an unofficial, experimental client. The Zero-K developers do not endorse or support it. Crashes and rendering problems are possible; multiplayer synchronization and long-session stability still need broader testing. Report port-specific problems to [ZkMacOS](Reporting-Bugs), not the official Zero-K developers.
+> **Before you play ranked**
+>
+> This is an unofficial, experimental client. The Zero-K developers don’t endorse or support it. The port has been playtested in long sessions and multiplayer games, but only on a limited range of Macs. Expect bugs and possible crashes. If you play ranked, you accept responsibility for any resulting loss or Elo change. Send [port bugs to ZkMacOS](Reporting-Bugs), never to the official Zero-K developers.
 
 ## Getting started
 
-1. [Download the DMG and install Zero-K.app](Installation). No developer tools, Mono, .NET runtime, Wine, or Rosetta are needed to play.
-2. Open the app, approve the downloaded copy in macOS if needed, and sign in or choose offline play. The lobby downloads the game and maps separately.
-3. Read [Configuration](Configuration), then adjust [graphics](Configuration-Graphics) or [trackpad controls](Configuration-Trackpad) for your setup.
-4. Use [Troubleshooting](Troubleshooting) if something fails, [Getting Help](Getting-Help) for questions, or [Reporting Bugs](Reporting-Bugs) for reproducible problems.
-
-Homebrew is an [optional installation convenience](Installation#optional-homebrew-installation). The DMG is the primary download.
+1. [Install the Mac app](Installation). The download includes the launcher and engine. You don’t need Wine, Rosetta or a separate .NET installation.
+2. [Open the lobby](Installation#first-launch) and try a skirmish against the AI. You’ll need an internet connection for setup and downloads. If you can’t press **Play**, [check the launcher message](Troubleshooting#play-is-unavailable).
+3. Try [two-finger panning and pinch to zoom](Configuration-Trackpad). If you want sharper terrain as well as sharp text, [compare Retina modes](Configuration-Graphics#retina-modes-metalfx-and-fps).
 
 ## Where to configure
 
-Open **Settings** in the graphical launcher to configure the app before pressing **Play**. **Game** contains macOS display and trackpad options; normal Zero-K controls and gameplay settings remain in the lobby and in-game menus. See [Configuration](Configuration) for which set of controls to use.
+Start with [the settings guide](Configuration) to find the right menu. You can [turn off the shared commander marker](Configuration-Game-and-Interface#start-message-and-commander-marker), [manage downloads](Configuration-Game-and-Interface#map-downloads-and-storage) or [change what crash reports send](Telemetry). In releases, automatic crash reporting starts on. Automatic error reports and optional attachments start off.
 
-Settings and downloaded content live in [Application Support](User-Data), separately from the app. Updating the app does not reset that data.
+Already installed? [Update or remove the app](Updating-and-Uninstalling) without losing your [saves and replays](User-Data). For a problem, check [known issues](Known-Issues) or [get help](Getting-Help).
 
 ## Developing ZkMacOS
 
-Start with [Environment Setup](Development-Setup), then [Building and Testing](Development-Build-and-Test). The [release guide](Development-Releases) builds locally and opens an unpublished GitHub draft for you to edit and publish. [Contributing](Contributing) explains which fork should receive a PR.
+[Set up a Mac](Development-Setup), [find the component that owns your change](Development-Setup#fetch-the-component-repositories), then [build and test](Development-Build-and-Test). The [contribution guide](Contributing) covers pull requests and wiki edits.
 
-The graphical launcher is built from this repository. The engine, lobby and Steam helper use sources pinned by the [source lock](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/sources.lock.json). [Engine updates](Development-Engine-Updates) merge the next release tag required by Zero-K into the macOS fork.
+Explore [MetalFX and frame pacing](Development-Rendering-MetalFX), [HDR](Development-Rendering-HDR) and [hardware checks](Development-Validation). Maintainers can [update the engine](Development-Engine-Updates), [package the app](Development-Distribution) and [prepare a release](Development-Releases).
 
-These guides describe the current source. Older published releases may have fewer settings; check your installed release before reporting a missing option. See [Known Issues](Known-Issues) for the current limitations and [the README](https://github.com/Neo-K-Labs/ZkMacOS#what-this-adds-to-zero-k) for the feature/difference list.
+The player guides cover [202611.30.4](https://github.com/Neo-K-Labs/ZkMacOS/releases/tag/202611.30.4). Development guides cover [main at 9eb5229](https://github.com/Neo-K-Labs/ZkMacOS/tree/9eb5229d008dd01a45f18f4f28c8df812f39edfd), which has [newer component versions](Development-Setup#which-versions-am-i-building). See the [README](https://github.com/Neo-K-Labs/ZkMacOS#what-this-adds-to-zero-k) and [licenses, credits and AI disclosure](Licensing-and-Credits).

@@ -1,38 +1,48 @@
+In the launcher, choose **Settings → Maintenance → Open Game Data Folder**. This is where to look for a replay, back up your progress or find a log after a crash.
+
 ## Location and contents
 
-The app's code and bundled resources stay inside `Zero-K.app`. Your accounts,
-settings, downloaded games and maps, replays, saves, logs, and caches live in:
+In Finder, press **Shift-Command-G** and paste
 
 ```text
 ~/Library/Application Support/Zero-K
 ```
 
-In Finder, press **⌘⇧G** and paste that path to open it.
-
-| File or folder, relative to that directory | Purpose |
+| Inside this folder | What you’ll find |
 | --- | --- |
-| `springsettings.cfg` | Engine settings, including Retina mode and native trackpad settings |
-| `LuaMenu/Config/IGL_data.lua` | Saved lobby configuration |
-| `LuaUI/Config/ZK_data.lua` | Saved in-game UI and widget options, including cursor locking |
-| `games/`, `maps/`, `packages/`, `pool/`, `rapid/` | Downloaded content and content-management data |
-| `infolog.txt`, `log/` | Engine and launcher logs |
-| `demos/`, `saves/` | Replays and saved games |
+| `demos/` and `Saves/` | Replays and saved games |
+| `infolog.txt` and `log/` | Engine and launch logs |
+| `screenshots/` | Game screenshots |
+| `games/`, `maps/`, `packages/`, `pool/` and `rapid/` | Game and map content and download records |
+| `cache/downloaded-maps/` | Cached maps managed by the launcher and game |
+| `springsettings.cfg` | Engine, graphics, trackpad and reporting settings |
+| `macos-start-messages.cfg` | Announcement switches and wording |
+| `startup-warning-versions.json` | Versions for which you accepted the startup warning |
+| `LuaMenu/Config/IGL_data.lua` | Lobby preferences, which can include saved login information |
+| `LuaUI/Config/ZK_data.lua` | In-game interface and widget settings, including cursor locking |
 
-Prefer changing settings through the lobby or in-game menus. Quit the app
-before editing configuration files manually. Back up this directory if you
-want to preserve your setup. It can contain account information and other
-personal data: do not upload the whole directory with a bug report. Review logs
-and redact credentials, authentication tickets, and personal information before
-sharing them.
-
-## Back up or move to another Mac
-
-Quit Zero-K completely before copying the folder. Keep the original backup until the new installation opens with the expected settings, downloads and saves. Install the app separately from the DMG; personal data does not belong inside `Zero-K.app`.
-
-If a developer run uses `ZKMACOS_DATA_DIR`, its profile is stored at that override instead. The default path above describes normal launches.
+Use the [settings menus](Configuration) where possible. If you edit files, quit the app completely and make a backup first. The Mac launcher also uses macOS preferences for choices such as Steam integration. Developer runs can use another folder via `ZKMACOS_DATA_DIR`.
 
 ## Collect logs
 
-Copy `infolog.txt` soon after reproducing a problem, before another launch overwrites it. Check `log/launcher.log` or `log/engine-launch.log` when present for startup failures. A relevant macOS crash report may also be available in `~/Library/Logs/DiagnosticReports/`.
+Copy `infolog.txt` before starting another game. For startup failures, include `log/launcher.log` or `log/engine-launch.log` if present. Look for a matching Mac crash report in `~/Library/Logs/DiagnosticReports/`.
 
-Use [Reporting Bugs](Reporting-Bugs) to decide which files are useful. Share selected, reviewed logs rather than the whole profile.
+Review selected files for credentials, authentication tickets, account details, names, chat and personal paths before [sharing a report](Reporting-Bugs). **Never post the whole folder.**
+
+## Clear downloads or reset settings
+
+Quit the game and let any launcher update finish. Open **Settings → Maintenance**. Back up anything you want to keep before confirming.
+
+| Action | What changes |
+| --- | --- |
+| **Clear Map Cache** | Moves cached maps to the Trash. Maps you keep in `maps/` stay there. |
+| **Delete Game Files** | Also moves game archives (`.sd7` and `.sdz`) and the `packages`, `pool` and `rapid` folders to the Trash. Keeps settings, saves, replays and the maps folder. Expect downloads next time. |
+| **Reset Settings…** | Choose groups, then **Reset Selected**. Keeps saves, replays and downloaded content. |
+
+**Launcher** resets startup notices, Steam and update preferences. **Game** resets the engine, graphics, input, map limits, start messages and in-game interface. **Chobby Lobby** clears saved sign-in along with lobby preferences. **Telemetry** restores [reporting defaults](Telemetry), including automatic crash reports on in releases.
+
+## Back up or move to another Mac
+
+Quit Zero-K completely and copy the data folder to a private backup. On the new Mac, [install the app separately](Installation). With the app closed, back up any existing destination folder before copying your data into place. Keep the original until you’ve opened the app and checked your settings, downloads, saves and replays.
+
+Leave personal files outside `Zero-K.app`. For the old portable development layout, use [migration notes](Development-Migration).

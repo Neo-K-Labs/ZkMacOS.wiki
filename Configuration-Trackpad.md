@@ -1,31 +1,21 @@
-The port adds native trackpad events to Zero-K’s camera controls. Open **Settings → Game → Input** in the launcher or **Settings → Camera → Trackpad** in game.
+Try moving the camera in a skirmish. **Trackpad camera controls** are on by default. Open **Settings → Game → Input** in the Mac launcher or **Settings → Camera → Trackpad** in the game to adjust them while you play.
 
 ## Gestures
 
-Open the **in-game Settings → Camera → Trackpad** menu.
-
-| Gesture | Action |
+| To… | On your trackpad |
 | --- | --- |
-| Two-finger movement | Pan the camera |
-| Pinch | Zoom |
-| Option + two-finger movement | Tilt; swipe down to tilt the camera up |
-| Three-finger movement | The same tilt direction, when Three-finger tilt is enabled |
-| Tap/click | Normal selection, following macOS trackpad settings |
-| Two-finger tap/secondary click | Right-click commands, following macOS trackpad settings |
+| Pan across the map | Slide two fingers. |
+| Zoom | Pinch or spread two fingers. |
+| Tilt the camera up | Hold **Option** and swipe down with two fingers. Swipe up to tilt back down. |
+| Tilt without Option | Enable **Three-finger tilt** and swipe with three fingers in the same direction. |
+| Select or issue a command | Click to select. Use your Mac’s secondary click for right-click commands. |
 
-Three-finger tilt is off by default to avoid accidental palm gestures. Enable
-it with **Three-finger tilt** if you want it. macOS may reserve that gesture
-for system actions; Option + two fingers is the fallback and does not require
-three-finger tilt to be enabled.
-
-You can also adjust **Pan sensitivity**, **Pinch sensitivity**, **Tilt
-sensitivity**, **Reverse camera pan**, and **Camera momentum**, or disable
-**Trackpad camera controls** entirely. Three-finger tilt changes apply
-immediately. Configure tap-to-click and secondary click in macOS Trackpad
-settings. There is no custom Option + three-finger gesture.
+Change **Pan sensitivity**, **Pinch sensitivity** or **Tilt sensitivity** one at a time. All three start at 1×. If panning feels backwards, try **Reverse camera pan**. Turn on **Camera momentum** to keep moving briefly after lifting your fingers. Both start off.
 
 ## Troubleshooting gestures
 
-If camera movement is unexpected, turn **Three-finger tilt** off and try Option + two fingers. Check macOS Trackpad settings for gestures reserved by the system. Change one sensitivity at a time so you can tell which control affected the result.
+- If tilting also changes desktops, macOS may have claimed the gesture. Leave **Three-finger tilt** off (the default) and use Option with two fingers. There’s no special Option plus three-finger gesture.
+- If the camera moves when your palm touches the trackpad, switch off three-finger tilt or disable **Trackpad camera controls** altogether.
+- If tapping or right-clicking doesn’t work, check **System Settings → Trackpad** on your Mac for tap to click and secondary click. Camera settings don’t change unit commands.
 
-These settings control camera movement. They do not replace Zero-K’s unit commands or macOS’s tap-to-click and secondary-click configuration.
+For a pointer that won’t stay in the window, see [cursor locking](Configuration-Game-and-Interface#window-and-cursor-behavior).

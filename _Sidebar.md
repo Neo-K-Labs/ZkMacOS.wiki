@@ -1,29 +1,32 @@
-* [Getting Started](Home)
-* Playing Zero-K
-  * [Installation](Installation)
-  * [Updating and Uninstalling](Updating-and-Uninstalling)
-  * [Configuration](Configuration)
-    * [Graphics and Display](Configuration-Graphics)
-    * [Trackpad](Configuration-Trackpad)
-    * [Game and Interface](Configuration-Game-and-Interface)
-    * [Telemetry](Telemetry)
-  * [User Data and Logs](User-Data)
-  * [Troubleshooting](Troubleshooting)
-  * [Getting Help](Getting-Help)
-  * [Reporting Bugs](Reporting-Bugs)
-  * [Known Issues](Known-Issues)
-* Development
-  * [Contributing](Contributing)
-  * [Environment Setup](Development-Setup)
-  * Build and Release
-    * [Building and Testing](Development-Build-and-Test)
-    * [Creating a Release](Development-Releases)
-    * [Distribution](Development-Distribution)
-    * [Engine Updates](Development-Engine-Updates)
-  * Internals and Validation
-    * [MetalFX, GPU Sharing and DisplayLink](Development-Rendering-MetalFX)
-    * [HDR Output](Development-Rendering-HDR)
-    * [Validation Backlog](Development-Validation)
-    * [Portable Data Migration](Development-Migration)
-* [Licensing and Credits](Licensing-and-Credits)
-* [Source](https://github.com/Neo-K-Labs/ZkMacOS) · [Downloads](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest)
+[Home](Home) · [Download](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest)
+
+**Play on a Mac**
+
+- [Install Zero-K](Installation)
+  - [macOS approval](Installation#approve-the-downloaded-app-in-macos) · [Homebrew](Installation#optional-homebrew-installation)
+  - [First launch](Installation#first-launch)
+- [Find a setting](Configuration)
+  - [Graphics and FPS](Configuration-Graphics)
+  - [Trackpad controls](Configuration-Trackpad)
+  - [Messages, downloads and Steam](Configuration-Game-and-Interface)
+- [Troubleshooting](Troubleshooting)
+  - [Can’t press Play](Troubleshooting#play-is-unavailable)
+  - [Known issues](Known-Issues)
+- [Update or uninstall](Updating-and-Uninstalling)
+- [Privacy and telemetry](Telemetry)
+- [Saves, downloads and logs](User-Data)
+- [Get help](Getting-Help) · [Report a bug](Reporting-Bugs)
+
+**Contribute and build**
+
+- [Contributing](Contributing)
+- [Development setup](Development-Setup)
+  - [Component map](Development-Setup#fetch-the-component-repositories) · [Versions](Development-Setup#which-versions-am-i-building)
+- [Build and test](Development-Build-and-Test)
+  - [Validation](Development-Validation) · [Data migration](Development-Migration)
+- [MetalFX, sharing and pacing](Development-Rendering-MetalFX)
+- [HDR output](Development-Rendering-HDR)
+- [Engine updates](Development-Engine-Updates)
+- [Distribution](Development-Distribution) · [Releases](Development-Releases)
+
+[Licensing and credits](Licensing-and-Credits) · [Source](https://github.com/Neo-K-Labs/ZkMacOS)
