@@ -20,8 +20,10 @@ Already installed? [Update or remove the app](Updating-and-Uninstalling) without
 
 ## Developing ZkMacOS
 
+[Internals](Internals) traces Play from the launcher to a match, follows a frame from OpenGL to Metal and [points to the files behind each feature](Internals#where-to-make-a-change).
+
 [Set up a Mac](Development-Setup), [find the component that owns your change](Development-Setup#fetch-the-component-repositories), then [build and test](Development-Build-and-Test). The [contribution guide](Contributing) covers pull requests and wiki edits.
 
 Explore [MetalFX and frame pacing](Development-Rendering-MetalFX), [HDR](Development-Rendering-HDR) and [hardware checks](Development-Validation). Maintainers can [update the engine](Development-Engine-Updates), [package the app](Development-Distribution) and [prepare a release](Development-Releases).
 
-The player guides cover [202611.30.4](https://github.com/Neo-K-Labs/ZkMacOS/releases/tag/202611.30.4). Development guides cover [main at 9eb5229](https://github.com/Neo-K-Labs/ZkMacOS/tree/9eb5229d008dd01a45f18f4f28c8df812f39edfd), which has [newer component versions](Development-Setup#which-versions-am-i-building). See the [README](https://github.com/Neo-K-Labs/ZkMacOS#what-this-adds-to-zero-k) and [licenses, credits and AI disclosure](Licensing-and-Credits).
+The player guides cover [202611.30.4](https://github.com/Neo-K-Labs/ZkMacOS/releases/tag/202611.30.4). Development guides cover [main at 071f78d](https://github.com/Neo-K-Labs/ZkMacOS/tree/071f78da60b708f7636a6f694a3ecac47145125d), which has [newer component versions](Development-Setup#which-versions-am-i-building). See the [README](https://github.com/Neo-K-Labs/ZkMacOS#what-this-adds-to-zero-k) and [licenses, credits and AI disclosure](Licensing-and-Credits).

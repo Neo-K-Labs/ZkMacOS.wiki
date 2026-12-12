@@ -43,6 +43,8 @@ Build on an **Apple Silicon Mac with macOS 26 or newer**. KosmicKrisp needs Meta
 
 ## Fetch the component repositories
 
+See [Internals](Internals) for how these components work together and [where to make a change](Internals#where-to-make-a-change).
+
 The [build](Development-Build-and-Test) runs both steps automatically. To inspect the code or run settings tests first, use
 
 ```sh
@@ -62,7 +64,7 @@ The central repository ignores these independent checkouts. A fresh clone checks
 
 ## Which versions am I building?
 
-| Component | [Stable 202611.30.4 · 194b465](https://github.com/Neo-K-Labs/ZkMacOS/blob/202611.30.4/sources.lock.json) | [Unreleased main · 9eb5229](https://github.com/Neo-K-Labs/ZkMacOS/blob/9eb5229d008dd01a45f18f4f28c8df812f39edfd/sources.lock.json) |
+| Component | [Stable 202611.30.4 · 194b465](https://github.com/Neo-K-Labs/ZkMacOS/blob/202611.30.4/sources.lock.json) | [Main snapshot · 071f78d](https://github.com/Neo-K-Labs/ZkMacOS/blob/071f78da60b708f7636a6f694a3ecac47145125d/sources.lock.json) |
 | --- | --- | --- |
 | Recoil sync version and fork commit | `2026.07.04` · `a4fcc7f` | `2026.11.08` · `4a8a862` |
 | Supported game and Chobby fork commit | `Zero-K v1.14.10.3` · `c0e7821` | `Zero-K v1.14.12.5` · `8e06343` |

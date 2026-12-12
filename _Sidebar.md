@@ -20,6 +20,7 @@
 **Contribute and build**
 
 - [Contributing](Contributing)
+- [Internals](Internals) · [Source map](Internals#where-to-make-a-change)
 - [Development setup](Development-Setup)
   - [Component map](Development-Setup#fetch-the-component-repositories) · [Versions](Development-Setup#which-versions-am-i-building)
 - [Build and test](Development-Build-and-Test)
