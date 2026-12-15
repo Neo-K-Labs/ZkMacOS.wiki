@@ -11,7 +11,11 @@ Start with the last thing you could do. If the launcher opened, [check the messa
 
 **Already on the latest release?** Compare [Settings → About](Reporting-Bugs#find-version-information) with the [published download](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest). If a mismatch persists, use **Neo-K Discord** or [get help](Getting-Help) with the version, component and exact message. A compatible Mac build may still need to be released. You can leave the launcher open for retries or check back later.
 
-Changing a version string won’t make different game simulations compatible. Reinstalling the same release or deleting maps won’t update its engine. Offline play is inside the lobby and can’t get you past a blocked **Play** button.
+Changing a version string won’t make different game simulations compatible. Reinstalling the same release or deleting maps won’t update its engine.
+
+In ZkMacOS 202612.15.0 or later, choose **Play Offline** if the launcher can’t reach the lobby or your build is incompatible. You can also right-click or hold **Play** and choose **Play Offline**. This skips Steam and disables account sign-in and multiplayer for the session. You can play campaign or skirmish with installed content. New downloads require an internet connection.
+
+To go online again, quit the game. If needed, choose **Check Again** to retry the lobby check or **Check for Updates…** in Settings to find a compatible build. Then launch with **Play**.
 
 ## macOS blocks the app
 
