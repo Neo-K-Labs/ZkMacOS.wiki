@@ -28,9 +28,11 @@ The menus stay at normal brightness. HDR preserves bright highlights the game al
 
 The game’s **HDR (experimental)** setting controls older lighting and bloom effects. The newer GL4 lighting system replaces that renderer when available. Dynamic lighting needs the game’s deferred rendering buffers. [How HDR works](Development-Rendering-HDR) explains the difference.
 
-### GPU Resource Sharing
+<a name="gpu-resource-sharing"></a>
 
-In the same **Experimental** section, try **GPU Resource Sharing** to reduce copying between the CPU and GPU. It starts off. It can help with ordinary display output and MetalFX, but waiting for the GPU still takes time. HDR uses sharing even with this switch off.
+### Neo renderer
+
+In the same **Experimental** section, try **Neo renderer** to reduce copying between the CPU and GPU. It’s off by default and was called **GPU Resource Sharing** in 202612.12.1 and earlier. It can help with ordinary display output and MetalFX, but waiting for the GPU still takes time. HDR uses sharing even with this switch off.
 
 If sharing fails, ordinary output falls back to CPU transfers and may slow down. Look for `[MacGPUSharing]` in the [game log](User-Data#collect-logs). You can turn sharing off and back on to retry.
 
