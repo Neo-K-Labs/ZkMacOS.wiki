@@ -10,7 +10,7 @@ Open **Settings → General → Steam Integration** before pressing **Play**. Qu
 
 The app bundles a Steam helper. You supply the Steam client and account. If sign-in stalls, see [Steam troubleshooting](Troubleshooting#steam-login-does-not-respond).
 
-Under **General → Launcher**, you can also choose **Automatically start Zero-K on launch**, **Close launcher after starting Zero-K** or **Close launcher on game exit**. All three start off.
+Under **General → Launcher**, you can also choose **Automatically start Zero-K on launch**, **Hide launcher after starting Zero-K** or **Close launcher on game exit**. All three start off. Older releases may show **Close launcher after starting Zero-K** for the hide option.
 
 ## Start message and commander marker
 
