@@ -72,9 +72,11 @@ The helper stores downloaded maps under `cache/downloaded-maps/maps`. After comp
 
 ### Follow a missing game version
 
-Since 202612.12.1, [the helper](https://github.com/Neo-K-Labs/Zero-K-Infrastructure/blob/5231e6c9ef5f511c7c5c08a1bf1fcbbb40f06a0b/Shared/PlasmaDownloader/Packages/PackageDownload.cs) can fetch a complete Zero-K game archive from ZkLib. Rapid still chooses the exact package and resolves its dependencies. [The mirror installer](https://github.com/Neo-K-Labs/Zero-K-Infrastructure/blob/5231e6c9ef5f511c7c5c08a1bf1fcbbb40f06a0b/Shared/PlasmaDownloader/Packages/GameMirror.cs) matches the package hash, checks the download’s SHA-256 and verifies the extracted files against the Rapid manifest before making the archive available. The mirror checksum checks the transfer; it is not an upstream signature.
+Since 202612.12.1, [the helper](https://github.com/Neo-K-Labs/Zero-K-Infrastructure/blob/ebc4ab9f44ed6b6633a28fc620a669fb31d45bd3/Shared/PlasmaDownloader/Packages/PackageDownload.cs) can fetch a complete Zero-K game archive from ZkLib. Rapid still chooses the exact package and resolves its dependencies. [The mirror installer](https://github.com/Neo-K-Labs/Zero-K-Infrastructure/blob/ebc4ab9f44ed6b6633a28fc620a669fb31d45bd3/Shared/PlasmaDownloader/Packages/GameMirror.cs) matches the package hash, checks the download’s SHA-256 and verifies the extracted files against the Rapid manifest before making the archive available. The mirror checksum checks the transfer; it is not an upstream signature.
 
 If the mirror is off, misses the package or fails validation, the helper continues through Rapid. It also prefers Rapid when at least 25% of the game data is already cached. Downloads that explicitly require tag-named output stay on Rapid.
+
+Upgrade to [202612.18.0](https://github.com/Neo-K-Labs/ZkMacOS/releases/tag/202612.18.0) or newer if ZkLib downloads stopped working after the mirror moved. Older releases can fall back to Zero-K’s usual download sources.
 
 ## From OpenGL to the display
 
