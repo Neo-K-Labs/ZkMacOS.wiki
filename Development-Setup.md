@@ -64,12 +64,12 @@ The central repository ignores these independent checkouts. A fresh clone checks
 
 ## Which versions am I building?
 
-| Component | [Stable 202612.12.1 · ac16b35](https://github.com/Neo-K-Labs/ZkMacOS/blob/202612.12.1/sources.lock.json) | [Main snapshot · 4952418](https://github.com/Neo-K-Labs/ZkMacOS/blob/4952418750737f021f0887bb44e11bd2d1516cc8/sources.lock.json) |
+| Component | [Stable 202612.18.0 · 7969a88](https://github.com/Neo-K-Labs/ZkMacOS/blob/202612.18.0/sources.lock.json) | [Main snapshot · e5b1396](https://github.com/Neo-K-Labs/ZkMacOS/blob/e5b139648e2108e5ee519cee6e32585c3aee1a5f/sources.lock.json) |
 | --- | --- | --- |
-| Recoil sync version and fork commit | `2026.11.08` · `4a8a862` | Same |
-| Supported game and Chobby fork commit | `Zero-K v1.14.12.5` · `8e06343` | Same |
+| Recoil sync version and fork commit | `2026.11.08` · `c17863e` | Same |
+| Supported game and Chobby fork commit | `Zero-K v1.14.12.5` · `716ec6d` | Same |
 | CircuitAI gitlink | `42820ed` | Same |
-| Infrastructure | `5231e6c` | Same |
+| Infrastructure | `ebc4ab9` | Same |
 | Mesa | `26.3.0` | Same |
 
 The supported game version describes what the build expects. Players download the game separately. These pins alone can’t tell you the [current lobby requirements](Development-Engine-Updates#how-the-launcher-checks-compatibility).
