@@ -55,7 +55,7 @@ UV_CACHE_DIR="$PWD/build/uv-cache" uv run --no-project --python python3 python s
 | Checkout | Where to make a change | Maintained branch at the main revision below |
 | --- | --- | --- |
 | [ZkMacOS](https://github.com/Neo-K-Labs/ZkMacOS) | Swift launcher in `app/Launcher/ZkMacOS`, bootstrap, defaults, packaging, audits and tests | `main` |
-| [RecoilEngine](https://github.com/Neo-K-Labs/RecoilEngine) in `external/recoil` | Simulation, native menus, input, rendering and window behavior | `macos/2026.11.08` |
+| [RecoilEngine](https://github.com/Neo-K-Labs/RecoilEngine) in `external/recoil` | Simulation, native menus, input, rendering and window behavior | `macos/2026.11.12` |
 | [Chobby](https://github.com/Neo-K-Labs/Chobby) in `external/chobby` | Lobby in `LuaMenu` and bundled game widgets in `macos/game-data/LuaUI/Widgets` | `macos-port` |
 | [Zero-K-Infrastructure](https://github.com/Neo-K-Labs/Zero-K-Infrastructure) in `external/infrastructure` | ARM64 helper, Steam integration and downloads | `macos-port` |
 | [CircuitAI](https://github.com/Neo-K-Labs/CircuitAI) in `external/recoil/AI/Skirmish/CircuitAI` | AI and ARM64 AngelScript support | `codex/macos-arm64` |
@@ -64,15 +64,16 @@ The central repository ignores these independent checkouts. A fresh clone checks
 
 ## Which versions am I building?
 
-| Component | [Stable 202612.18.0 · 7969a88](https://github.com/Neo-K-Labs/ZkMacOS/blob/202612.18.0/sources.lock.json) | [Main snapshot · e5b1396](https://github.com/Neo-K-Labs/ZkMacOS/blob/e5b139648e2108e5ee519cee6e32585c3aee1a5f/sources.lock.json) |
+| Component | [Stable 202612.23.0 · bae1983](https://github.com/Neo-K-Labs/ZkMacOS/blob/202612.23.0/sources.lock.json) | [Main snapshot · 40309ae](https://github.com/Neo-K-Labs/ZkMacOS/blob/40309aea031c3fefdabb444dc30102b6a3d698d0/sources.lock.json) |
 | --- | --- | --- |
-| Recoil sync version and fork commit | `2026.11.08` · `c17863e` | Same |
-| Supported game and Chobby fork commit | `Zero-K v1.14.12.5` · `716ec6d` | Same |
+| Recoil sync version and fork commit | `2026.11.12` · `621e3e4` | Same |
+| Chobby upstream version and fork commit | `v1.14.12.1` · `31682c7` | Same |
+| Offline game baseline | `Zero-K v1.14.12.5` | Same |
 | CircuitAI gitlink | `42820ed` | Same |
 | Infrastructure | `ebc4ab9` | Same |
 | Mesa | `26.3.0` | Same |
 
-The supported game version describes what the build expects. Players download the game separately. These pins alone can’t tell you the [current lobby requirements](Development-Engine-Updates#how-the-launcher-checks-compatibility).
+The game pin is an offline baseline, not an online launch requirement in 202612.23.0 or later. Chobby downloads the version each battle asks for. These pins alone can’t tell you the [current lobby requirements](Development-Engine-Updates#how-the-launcher-checks-compatibility).
 
 [`sources.lock.json`](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/sources.lock.json) selects full commits. Branch names tell contributors where work belongs. Recoil’s `.gitmodules` sets the CircuitAI URL and its gitlink selects the commit. [`assets.lock.json`](https://github.com/Neo-K-Labs/ZkMacOS/blob/main/assets.lock.json) records archives, checksums and the Mesa patch. Both snapshots use libclc 22.1.8.3, Steamworks.NET 2025.164.1 and Sparkle 2.10.1.
 

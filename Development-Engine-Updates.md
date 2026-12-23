@@ -6,11 +6,10 @@ Start with the required Zero-K simulation and the [component versions](Developme
 
 | Input | How the launcher uses it |
 | --- | --- |
-| Lobby `Welcome` | Required engine and game versions. It compares these with `recoil.engine_version` and `chobby.supported_game_version`. A failed connection or unusable welcome prevents verification. |
-| Rapid `zk` | A known newer stable game can also flag the game. A missing optional lookup alone doesn’t establish a mismatch. |
+| Lobby `Welcome` | Compares the required engine with `recoil.engine_version`. Since 202612.23.0, a newer game version in the welcome does not block Play. A failed connection or unusable welcome prevents verification. |
 | Rapid `zkmenu` | Checks `chobby.upstream_base` against stable revisions, a comparable Chobby version or GitHub commit ancestry. A confirmed stale base flags Chobby. |
 
-The comparison accepts a version at least as recent as the requirement. It accounts for numeric components, commit distance and hash when present. The launcher can flag more than one component. A game or Chobby mismatch deserves its own investigation before starting an engine merge. Partial HTTP results can’t replace the live lobby response or establish an outage.
+The comparison accepts a version at least as recent as the requirement. It accounts for numeric components, commit distance and hash when present. The launcher can flag both the engine and Chobby. A Chobby mismatch does not by itself call for an engine merge. The game is downloaded separately when a battle needs it. Partial HTTP results can’t replace the live lobby response or establish an outage.
 
 ## Merge the next required release tag
 
@@ -61,4 +60,4 @@ The build passes `engine_version` to CMake as `VERSION_OVERRIDE`. A stale centra
 
 [Reconfigure and build](Development-Build-and-Test#incremental-builds) the engine, C AI interface and CircuitAI together with compatible compiler and floating-point settings. Check the bundle audit, AI skirmish, display modes and trackpad, then [test a full match](Development-Validation) against the corresponding Windows or Linux build. Record any divergence.
 
-Push the validated fork and dependent commits before submitting the central pin update. Confirm independent Chobby and helper pins and the new game baseline. Update test fixtures that name the old game. [Rebuild from clean pins](Development-Releases#build-locally-and-create-a-draft) and check a fresh app. Local development can reuse a different checkout. Release checks require matching clean commits and recursive gitlinks.
+Push the validated fork and dependent commits before submitting the central pin update. Confirm the independent Chobby and helper pins. An upstream game-only update does not require changing the offline baseline. [Rebuild from clean pins](Development-Releases#build-locally-and-create-a-draft) and check a fresh app. Local development can reuse a different checkout. Release checks require matching clean commits and recursive gitlinks.

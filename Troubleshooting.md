@@ -5,11 +5,13 @@ Start with the last thing you could do. If the launcher opened, [check the messa
 | Launcher message | What to do |
 | --- | --- |
 | **Checking Zero-K versions…** | Give the check time to finish. The release launcher checks again before starting if the last result is old. |
-| **Update ZkMacOS to play** | Note which component the message names (engine, game or Chobby, the lobby). [Use **Check for Updates…** in the launcher](Updating-and-Uninstalling#in-app-updates). Reopen the updated launcher and try **Check Again** if prompted. |
-| **Couldn’t verify the current engine and game versions with the Zero-K lobby** | Check your internet connection and choose **Check Again**. This means the check couldn’t finish. It doesn’t establish a version mismatch or a lobby outage. |
+| **Update ZkMacOS to play** | Note which component the message names (engine or Chobby, the lobby). [Use **Check for Updates…** in the launcher](Updating-and-Uninstalling#in-app-updates). Reopen the updated launcher and try **Check Again** if prompted. |
+| **Couldn’t verify Zero-K versions with the lobby** | Check your internet connection and choose **Check Again**. This means the check couldn’t finish. It doesn’t establish a version mismatch or a lobby outage. |
 | **The bundled Zero-K engine is missing** or **This build is missing its version information** | [Replace the complete app](Updating-and-Uninstalling#replace-the-app-manually). Leave your game data in place. |
 
 **Already on the latest release?** Compare [Settings → About](Reporting-Bugs#find-version-information) with the [published download](https://github.com/Neo-K-Labs/ZkMacOS/releases/latest). If a mismatch persists, use **Neo-K Discord** or [get help](Getting-Help) with the version, component and exact message. A compatible Mac build may still need to be released. You can leave the launcher open for retries or check back later.
+
+In [202612.23.0](https://github.com/Neo-K-Labs/ZkMacOS/releases/tag/202612.23.0) or later, a newer Zero-K game version no longer blocks Play. Chobby downloads the required game when you join a battle. If an older launcher names the game as the blocker, update the Mac app first.
 
 Changing a version string won’t make different game simulations compatible. Reinstalling the same release or deleting maps won’t update its engine.
 
