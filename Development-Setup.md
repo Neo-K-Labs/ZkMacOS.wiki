@@ -55,7 +55,7 @@ UV_CACHE_DIR="$PWD/build/uv-cache" uv run --no-project --python python3 python s
 | Checkout | Where to make a change | Maintained branch at the main revision below |
 | --- | --- | --- |
 | [ZkMacOS](https://github.com/Neo-K-Labs/ZkMacOS) | Swift launcher in `app/Launcher/ZkMacOS`, bootstrap, defaults, packaging, audits and tests | `main` |
-| [RecoilEngine](https://github.com/Neo-K-Labs/RecoilEngine) in `external/recoil` | Simulation, native menus, input, rendering and window behavior | `macos/2026.11.12` |
+| [RecoilEngine](https://github.com/Neo-K-Labs/RecoilEngine) in `external/recoil` | Simulation, native menus, input, rendering and window behavior | `macos/2026.11.08` |
 | [Chobby](https://github.com/Neo-K-Labs/Chobby) in `external/chobby` | Lobby in `LuaMenu` and bundled game widgets in `macos/game-data/LuaUI/Widgets` | `macos-port` |
 | [Zero-K-Infrastructure](https://github.com/Neo-K-Labs/Zero-K-Infrastructure) in `external/infrastructure` | ARM64 helper, Steam integration and downloads | `macos-port` |
 | [CircuitAI](https://github.com/Neo-K-Labs/CircuitAI) in `external/recoil/AI/Skirmish/CircuitAI` | AI and ARM64 AngelScript support | `codex/macos-arm64` |
@@ -64,9 +64,9 @@ The central repository ignores these independent checkouts. A fresh clone checks
 
 ## Which versions am I building?
 
-| Component | [Stable 202612.23.0 · bae1983](https://github.com/Neo-K-Labs/ZkMacOS/blob/202612.23.0/sources.lock.json) | [Main snapshot · 40309ae](https://github.com/Neo-K-Labs/ZkMacOS/blob/40309aea031c3fefdabb444dc30102b6a3d698d0/sources.lock.json) |
+| Component | [Stable 202612.24.0 · 08a9098](https://github.com/Neo-K-Labs/ZkMacOS/blob/202612.24.0/sources.lock.json) | [Main snapshot · 2558377](https://github.com/Neo-K-Labs/ZkMacOS/blob/2558377bac9e31c3c70f454d6b4e1fbfabc20a6a/sources.lock.json) |
 | --- | --- | --- |
-| Recoil sync version and fork commit | `2026.11.12` · `621e3e4` | Same |
+| Recoil sync version and fork commit | `2026.11.08` · `c17863e` | Same |
 | Chobby upstream version and fork commit | `v1.14.12.1` · `31682c7` | Same |
 | Offline game baseline | `Zero-K v1.14.12.5` | Same |
 | CircuitAI gitlink | `42820ed` | Same |
