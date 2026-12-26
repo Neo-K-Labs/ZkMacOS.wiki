@@ -14,7 +14,7 @@ ZkMacOS lets you play [Zero-K](https://zero-k.info/) on an **Apple Silicon Mac r
 
 ## Where to configure
 
-Start with [the settings guide](Configuration) to find the right menu. You can [turn off the shared commander marker](Configuration-Game-and-Interface#start-message-and-commander-marker), [manage downloads](Configuration-Game-and-Interface#map-downloads-and-storage) or [change what crash reports send](Telemetry). In releases, automatic crash reporting starts on. Automatic error reports and optional attachments start off.
+Start with [the settings guide](Configuration) to find the right menu. You can [turn off the shared commander marker](Configuration-Game-and-Interface#start-message-and-commander-marker), [manage downloads](Configuration-Game-and-Interface#map-downloads-and-storage) or [change what crash reports send](Telemetry). In [202612.26.0](https://github.com/Neo-K-Labs/ZkMacOS/releases/tag/202612.26.0) and later, automatic crash and error reporting default to on. Saved choices take priority; optional attachments default to off.
 
 Already installed? [Update or remove the app](Updating-and-Uninstalling) without losing your [saves and replays](User-Data). For a problem, check [known issues](Known-Issues) or [get help](Getting-Help).
 

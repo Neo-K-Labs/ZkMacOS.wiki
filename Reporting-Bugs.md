@@ -8,7 +8,7 @@ Report Mac port problems in **[ZkMacOS issues](https://github.com/Neo-K-Labs/ZkM
 
 ## What to include
 
-[Open a new issue](https://github.com/Neo-K-Labs/ZkMacOS/issues/new) or [start from the launcher](Telemetry#report-a-bug-manually). Check what GitHub filled in. If the form is missing or blank, copy the outline below and fill in what you know.
+[Open a new issue](https://github.com/Neo-K-Labs/ZkMacOS/issues/new). For private feedback instead, [start from the launcher](Telemetry#report-a-bug-manually). If you’re filing a public issue, use the outline below.
 
 ```text
 Summary

@@ -155,7 +155,7 @@ flowchart TD
 
 Disabling telemetry stops Sentry reports. The launcher and game can still contact services for version checks, sign-in, multiplayer, downloads and app updates.
 
-The [in-game reporting widget](https://github.com/Neo-K-Labs/Chobby/blob/8e06343f2db3dd04cef25df5527068b1b65fc2b8/macos/game-data/LuaUI/Widgets/gui_macos_reporting.lua) writes the map, game frame and replay path to a local context file when telemetry is enabled and handles screenshot requests. [Swift reporting code](https://github.com/Neo-K-Labs/ZkMacOS/blob/071f78da60b708f7636a6f694a3ecac47145125d/app/Launcher/ZkMacOS/CrashReporting.swift) filters incidents and handles uploads. Release defaults enable automatic crash reports and leave automatic error reports and optional attachments off. The **Completely disable telemetry** switch blocks Sentry uploads. Ordinary development builds do not upload. A replay, screenshot or log may identify players. Read [Telemetry](Telemetry) before collecting files and [Reporting bugs](Reporting-Bugs) before posting publicly.
+Since 202612.26.0, verified public release builds use [Sentry Cocoa](https://github.com/Neo-K-Labs/ZkMacOS/blob/202612.26.1/app/Launcher/ZkMacOS/Telemetry.swift) for usage sessions, launch measurements, compatibility notices and technical reports. Defaults enable automatic crash and error reporting and leave optional files off. Saved choices take priority. [Telemetry](Telemetry) explains the controls and links to the detailed data guide.
 
 ## Where to make a change
 

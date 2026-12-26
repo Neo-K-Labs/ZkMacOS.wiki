@@ -64,7 +64,7 @@ The central repository ignores these independent checkouts. A fresh clone checks
 
 ## Which versions am I building?
 
-| Component | [Stable 202612.24.0 · 08a9098](https://github.com/Neo-K-Labs/ZkMacOS/blob/202612.24.0/sources.lock.json) | [Main snapshot · 2558377](https://github.com/Neo-K-Labs/ZkMacOS/blob/2558377bac9e31c3c70f454d6b4e1fbfabc20a6a/sources.lock.json) |
+| Component | [Stable 202612.26.1 · 6716cd1](https://github.com/Neo-K-Labs/ZkMacOS/blob/202612.26.1/sources.lock.json) | [Main snapshot · ec2a99c](https://github.com/Neo-K-Labs/ZkMacOS/blob/ec2a99c38b6d7e5a158a61b3a9da40cb56ea54f4/sources.lock.json) |
 | --- | --- | --- |
 | Recoil sync version and fork commit | `2026.11.08` · `c17863e` | Same |
 | Chobby upstream version and fork commit | `v1.14.12.1` · `31682c7` | Same |

@@ -19,7 +19,7 @@ For window mode and mouse capture, see [window and cursor behavior](Configuratio
 
 A fresh setup starts windowed on **Low** graphics with **Interface Only** Retina, a **60 FPS** limit and the FPS counter visible. VSync stays on. The optional graphics effects in the launcher start off.
 
-Trackpad controls are on, three-finger tilt and cursor locking are off. Your commander gets a shared start marker, but there’s no automatic all-chat message. [Crash reporting](Telemetry) starts on in releases. Error reports and optional files start off.
+Trackpad controls are on, three-finger tilt and cursor locking are off. Your commander gets a shared start marker, but there’s no automatic all-chat message. In releases since 202612.26.0, [automatic crash and error reporting](Telemetry) default to on. Saved choices take priority; optional files default to off.
 
 Updating keeps your saved choices, including an existing FPS limit. If you see the [startup warning](Configuration-Game-and-Interface#first-launch-warning) again, that doesn’t mean the update reset your settings.
 

@@ -39,7 +39,7 @@ Quit the game and let any launcher update finish. Open **Settings → Maintenanc
 | **Delete Game Files** | Also moves game archives (`.sd7` and `.sdz`) and the `packages`, `pool` and `rapid` folders to the Trash. Keeps settings, saves, replays and the maps folder. Expect downloads next time. |
 | **Reset Settings…** | Choose groups, then **Reset Selected**. Keeps saves, replays and downloaded content. |
 
-**Launcher** resets startup notices, Steam and update preferences. **Game** resets the engine, graphics, input, map limits, start messages and in-game interface. **Chobby Lobby** clears saved sign-in along with lobby preferences. **Telemetry** restores [reporting defaults](Telemetry), including automatic crash reports on in releases.
+**Launcher** resets startup notices, Steam and update preferences. **Game** resets the engine, graphics, input, map limits, start messages and in-game interface. **Chobby Lobby** clears saved sign-in along with lobby preferences. **Telemetry** restores [reporting defaults](Telemetry), including automatic crash and error reports on in releases since 202612.26.0.
 
 ## Back up or move to another Mac
 
